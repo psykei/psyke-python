@@ -14,7 +14,7 @@ setuptools==84.2.1
 onnx==1.23.2
 onnxruntime==1.31.0
 onnxconverter-common==1.16.0
-skl2onnx==1.20.0
+skl2onnx==1.21.0
 joblib>=1.5.1
 keras>=3.10.0
 tensorflow==2.21.0
