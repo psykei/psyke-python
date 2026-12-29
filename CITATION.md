@@ -1,6 +1,8 @@
-The following publications about PSyKE can be cited:
+# Citing PSyKE
 
-### First Design
+Please cite the platform paper and the methods you use. See the [research guide](RESEARCH.md) for additional publications and [Born Again Trees](docs/born-again.md) for the original algorithm and the implementation choices in PSyKE.
+
+## First Design
 
 > Federico Sabbatini, Giovanni Ciatto, Roberta Calegari, Andrea Omicini. “[Symbolic Knowledge Extraction from Opaque ML Predictors in PSyKE: Platform Design & Experiments](https://doi.org/10.3233/IA-210120)”. Intelligenza Artificiale 16(1):27–48, 2022. doi: 10.3233/IA-210120
 
@@ -19,7 +21,7 @@ The following publications about PSyKE can be cited:
 }
 ```
 
-> Federico Sabbatini, Giovanni Ciatto, Roberta Calegari, Andrea Omicini. “[On the Design of PSyKE: A Platform for Symbolic Knowledge Extraction](http://ceur-ws.org/Vol-2963/paper14.pdf)”, in: WOA 2021 – 22nd Workshop “From Objects to Agents”, CEUR Workshop Proceedings vol. 2963, pp. 29–48, Sun SITE Central Europe, RWTH Aachen University, 2021.
+> Federico Sabbatini, Giovanni Ciatto, Roberta Calegari, Andrea Omicini. “[On the Design of PSyKE: A Platform for Symbolic Knowledge Extraction](https://ceur-ws.org/Vol-2963/paper14.pdf)”, in: WOA 2021 – 22nd Workshop “From Objects to Agents”, CEUR Workshop Proceedings vol. 2963, pp. 29–48, Sun SITE Central Europe, RWTH Aachen University, 2021.
 
 ```bibtex
 @inproceedings{psyke-woa2021,
@@ -31,12 +33,12 @@ The following publications about PSyKE can be cited:
     pages     = {29--48},
     year      = {2021},
     editor    = {Calegari, Roberta and Ciatto, Giovanni and Denti, Enrico and Omicini, Andrea and Sartor, Giovanni},
-    publisher = {Sun SITE Central Europe, RWTH Aachen University},	
+    publisher = {Sun SITE Central Europe, RWTH Aachen University},
     url       = {https://ceur-ws.org/Vol-2963/paper14.pdf}
 }
 ```
 
-### Visual Fairness Support
+## Visual Fairness Support
 
 > Federico Sabbatini. “A Fairness-Oriented Visual Extension for the PSyKE Platform”, in: AEQUITAS 2025 – 3rd Workshop on Fairness and Bias in AI. [CEUR Workshop Proceedings, vol. 4147](https://ceur-ws.org/Vol-4147/paper5.pdf), 2026.
 
@@ -53,9 +55,9 @@ The following publications about PSyKE can be cited:
 }
 ```
 
-### Explainable Clustering Support
+## Explainable Clustering Support
 
-> Federico Sabbatini, Roberta Calegari. “[Unlocking Insights and Trust: The Value of Explainable Clustering Algorithms for Cognitive Agents](https://ceur-ws.org/Vol-3579/paper18.pdf)”, in: WOA 2023 – 24th Workshop “From Objects to Agents”, CEUR Workshop Proceedings vol. 3579, pp. 232–245, Sun SITE Central Europe, RWTH Aachen University, 2023. 
+> Federico Sabbatini, Roberta Calegari. “[Unlocking Insights and Trust: The Value of Explainable Clustering Algorithms for Cognitive Agents](https://ceur-ws.org/Vol-3579/paper18.pdf)”, in: WOA 2023 – 24th Workshop “From Objects to Agents”, CEUR Workshop Proceedings vol. 3579, pp. 232–245, Sun SITE Central Europe, RWTH Aachen University, 2023.
 
 ```bibtex
 @inproceedings{clustering-woa2023,
@@ -72,7 +74,7 @@ The following publications about PSyKE can be cited:
 }
 ```
 
-### PSyKE for Trustworthy AI
+## PSyKE for Trustworthy AI
 
 > Roberta Calegari, Federico Sabbatini. “[The PSyKE Technology for Trustworthy Artificial Intelligence](https://link.springer.com/chapter/10.1007/978-3-031-27181-6_1)”, in: AIxIA 2022 – Proceedings of the XXI International Conference of the Italian Association for Artificial Intelligence, Lecture Notes in Computer Science vol. 13796, pp. 3–16, Springer, Cham, Switzerland, 2023. doi: 10.1007/978-3-031-27181-6_1
 
@@ -93,7 +95,7 @@ The following publications about PSyKE can be cited:
 }
 ```
 
-### Semantic Web Support
+## Semantic Web Support
 
 > Federico Sabbatini, Giovanni Ciatto, Andrea Omicini. “[Semantic Web-Based Interoperability for Intelligent Agents with PSyKE](https://doi.org/10.1007/978-3-031-15565-9_8)”, in: EXTRAAMAS 2022 – 4th International Workshop on Explainable and Transparent AI and Multi-Agent Systems. Lecture Notes in Computer Science vol. 13283, pp. 124–142. Springer, Cham, Switzerland, 2022. doi: 10.1007/978-3-031-15565-9_8
 
