@@ -1,16 +1,15 @@
-name: "TODOs finder"
+name: TODOs finder
 on:
   push:
-    branches-ignore:
-      - 'autodelivery**'
-      - 'bump-**'
-      - 'renovate/**'
-      - 'dependabot/**'
+    branches: [master, develop]
+permissions:
+  contents: read
+  issues: write
 jobs:
   build:
-    runs-on: "ubuntu-latest"
+    runs-on: ubuntu-latest
     steps:
-      - uses: "actions/checkout@master"
-      - name: "TODO to Issue"
-        uses: "alstr/todo-to-issue-action@v5.1.15"
-        id: "todo"
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: alstr/todo-to-issue-action@v5.1.16

@@ -5,7 +5,6 @@ from enum import Enum
 
 import numpy as np
 import pandas as pd
-from matplotlib import pyplot as plt
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score, f1_score, accuracy_score, \
     adjusted_rand_score, adjusted_mutual_info_score, v_measure_score, fowlkes_mallows_score
@@ -19,7 +18,6 @@ import logging
 
 from psyke.utils.logic import get_in_rule, data_to_struct, get_not_in_rule
 
-logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger('psyke')
 
 
@@ -51,6 +49,7 @@ class EvaluableModel(object):
     def __init__(self, discretization=None, normalization=None):
         self.discretization = [] if discretization is None else list(discretization)
         self.normalization = normalization
+        self._target_name = None
 
     def predict(self, dataframe: pd.DataFrame) -> Iterable:
         """
@@ -65,10 +64,13 @@ class EvaluableModel(object):
         raise NotImplementedError('predict')
 
     def __convert(self, ys: Iterable) -> Iterable:
-        if self.normalization is not None and len(ys) > 0 and not isinstance([p for p in ys if p is not None][0], str):
-            m, s = self.normalization[list(self.normalization.keys())[-1]]
-            ys = [prediction if prediction is None else prediction * s + m for prediction in ys]
-        return ys
+        if not self.normalization or not len(ys):
+            return ys
+        first = next((p for p in ys if p is not None), None)
+        if first is None or isinstance(first, str):
+            return ys
+        target = self._target_name if self._target_name is not None else next(reversed(self.normalization))
+        return self.unscale(ys, target)
 
     def brute_predict(self, dataframe: pd.DataFrame, criterion: str = 'corner', n: int = 2) -> Iterable:
         return self.__convert(self._brute_predict(dataframe, criterion, n))
@@ -87,7 +89,7 @@ class EvaluableModel(object):
         return values
 
     def score(self, dataframe: pd.DataFrame, predictor=None, fidelity: bool = False, completeness: bool = True,
-              brute: bool = False, criterion: str = 'corners', n: int = 2,
+              brute: bool = False, criterion: str = 'corner', n: int = 2,
               task: EvaluableModel.Task = Task.CLASSIFICATION,
               scoring_function: Iterable[EvaluableModel.Score] = (ClassificationScore.ACCURACY, )):
         extracted = np.array(
@@ -101,10 +103,10 @@ class EvaluableModel(object):
         if fidelity:
             if predictor is None:
                 raise ValueError("Predictor must be not None to measure fidelity")
-            true.append(predictor.predict(dataframe.iloc[idx, :-1]).flatten())
+            true.append(np.asarray(predictor.predict(dataframe.iloc[idx, :-1])).ravel())
 
         if task == EvaluableModel.Task.REGRESSION:
-            y_extracted = self.unscale(y_extracted, dataframe.columns[-1])
+            # predict and brute_predict already return original target units.
             true = [self.unscale(t, dataframe.columns[-1]) for t in true]
 
         res = {
@@ -193,6 +195,8 @@ class Extractor(EvaluableModel, ABC):
         :param filename: if not None, name used to save the plot.
         :param figsize: size of the plot.
         """
+        from matplotlib import pyplot as plt
+
         counts = {group: len(dataframe[idx_g]) for group, idx_g in groups.items()}
         output = {'labels': []}
         for group in groups:
@@ -331,19 +335,32 @@ class Extractor(EvaluableModel, ABC):
                           [Extractor.ClassificationScore.F1])[Extractor.ClassificationScore.F1][-1]
 
     @staticmethod
+    def born_again(predictor, max_depth: int = 3, n_samples: int | None = None,
+                   smearing: float = 0.5, seed: int | None = None,
+                   task: EvaluableModel.Task | None = None) -> Extractor:
+        """Create a Born Again Tree with a fresh sample of n_samples (default N) per node.
+
+        Smearing is the probability of replacing a coordinate with an empirical draw.
+        Set task to Extractor.Task.CLASSIFICATION for numeric labels without classes_.
+        """
+        from psyke.extraction.born_again import BornAgain
+        return BornAgain(predictor, max_depth, n_samples, smearing, seed, task)
+
+    @staticmethod
     def cart(predictor, max_depth: int = 3, max_leaves: int = 3, max_features=None,
-             discretization: Iterable[DiscreteFeature] = None, normalization=None, simplify: bool = True) -> Extractor:
+             discretization: Iterable[DiscreteFeature] = None, normalization=None, simplify: bool = True,
+             seed: int | None = None) -> Extractor:
         """
         Creates a new Cart extractor.
         """
         from psyke.extraction.cart import Cart
         return Cart(predictor, max_depth, max_leaves, max_features,
-                    discretization=discretization, normalization=normalization, simplify=simplify)
+                    discretization=discretization, normalization=normalization, simplify=simplify, seed=seed)
 
     @staticmethod
     def divine(predictor, k: int = 5, patience: int = 15, close_to_center: bool = True,
                discretization: Iterable[DiscreteFeature] = None, normalization=None,
-               seed: int = get_default_random_seed()) -> Extractor:
+               seed: int | None = None) -> Extractor:
         """
         Creates a new DiViNE extractor.
         """
@@ -354,7 +371,7 @@ class Extractor(EvaluableModel, ABC):
     @staticmethod
     def cosmik(predictor, max_components: int = 4, k: int = 5, patience: int = 15, close_to_center: bool = True,
                output: Target = Target.CONSTANT, discretization: Iterable[DiscreteFeature] = None, normalization=None,
-               seed: int = get_default_random_seed()) -> Extractor:
+               seed: int | None = None) -> Extractor:
         """
         Creates a new COSMiK extractor.
         """
@@ -366,7 +383,7 @@ class Extractor(EvaluableModel, ABC):
     def iter(predictor, min_update: float = 0.1, n_points: int = 1, max_iterations: int = 600, min_examples: int = 250,
              threshold: float = 0.1, fill_gaps: bool = True, ignore_dimensions=None,
              normalization: dict[str, tuple[float, float]] = None, output=None,
-             seed: int = get_default_random_seed()) -> Extractor:
+             seed: int | None = None) -> Extractor:
         """
         Creates a new ITER extractor.
         """
@@ -377,7 +394,7 @@ class Extractor(EvaluableModel, ABC):
     @staticmethod
     def gridex(predictor, grid, min_examples: int = 250, threshold: float = 0.1, output: Target = Target.CONSTANT,
                discretization=None, normalization: dict[str, tuple[float, float]] = None,
-               seed: int = get_default_random_seed()) -> Extractor:
+               seed: int | None = None) -> Extractor:
         """
         Creates a new GridEx extractor.
         """
@@ -387,7 +404,7 @@ class Extractor(EvaluableModel, ABC):
     @staticmethod
     def hex(predictor, grid, min_examples: int = 250, threshold: float = 0.1, output: Target = Target.CONSTANT,
             discretization=None, normalization: dict[str, tuple[float, float]] = None,
-            seed: int = get_default_random_seed()) -> Extractor:
+            seed: int | None = None) -> Extractor:
         """
         Creates a new HEx extractor.
         """
@@ -399,7 +416,7 @@ class Extractor(EvaluableModel, ABC):
                max_poly: int = 1, alpha: float = 0.5, indpb: float = 0.5, tournsize: int = 3, metric: str = 'R2',
                n_gen: int = 50, n_pop: int = 50, threshold=None, valid=None, output=Target.REGRESSION,
                normalization: dict[str, tuple[float, float]] = None,
-               seed: int = get_default_random_seed()) -> Extractor:
+               seed: int | None = None) -> Extractor:
         """
         Creates a new GInGER extractor.
         """
@@ -410,7 +427,7 @@ class Extractor(EvaluableModel, ABC):
     @staticmethod
     def gridrex(predictor, grid, min_examples: int = 250, threshold: float = 0.1,
                 normalization: dict[str, tuple[float, float]] = None,
-                seed: int = get_default_random_seed()) -> Extractor:
+                seed: int | None = None) -> Extractor:
         """
         Creates a new GridREx extractor.
         """
@@ -421,7 +438,7 @@ class Extractor(EvaluableModel, ABC):
     def creepy(predictor, clustering, depth: int, error_threshold: float, output: Target = Target.CONSTANT,
                gauss_components: int = 2, ranks: Iterable[(str, float)] = tuple(), ignore_threshold: float = 0.0,
                discretization=None, normalization: dict[str, tuple[float, float]] = None,
-               seed: int = get_default_random_seed()) -> Extractor:
+               seed: int | None = None) -> Extractor:
         """
         Creates a new CReEPy extractor.
         """
@@ -461,7 +478,7 @@ class Clustering(EvaluableModel, ABC):
 
     @staticmethod
     def exact(depth: int = 2, error_threshold: float = 0.1, output: Target = Target.CONSTANT, gauss_components: int = 2,
-              discretization=None, normalization=None, seed: int = get_default_random_seed()) -> Clustering:
+              discretization=None, normalization=None, seed: int | None = None) -> Clustering:
         """
         Creates a new ExACT instance.
         """
@@ -470,7 +487,7 @@ class Clustering(EvaluableModel, ABC):
 
     @staticmethod
     def cream(depth: int = 2, error_threshold: float = 0.1, output: Target = Target.CONSTANT, gauss_components: int = 2,
-              discretization=None, normalization=None, seed: int = get_default_random_seed()) -> Clustering:
+              discretization=None, normalization=None, seed: int | None = None) -> Clustering:
         """
         Creates a new CREAM instance.
         """

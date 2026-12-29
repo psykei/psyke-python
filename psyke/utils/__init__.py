@@ -53,7 +53,7 @@ def get_default_random_seed():
     if is_deterministic_mode():
         return _random_options['_default_random_seed']
     else:
-        return _random_seed_generator.randint(0, 1 << 64)
+        return _random_seed_generator.getrandbits(32)
 
 
 def set_default_random_seed(value: int):

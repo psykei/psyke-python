@@ -4,7 +4,7 @@ import math
 from hashlib import sha256
 from typing import Iterable, List
 import pandas as pd
-from pandas.core.util.hashing import hash_pandas_object
+from pandas.util import hash_pandas_object
 from pandas.api.types import is_string_dtype, is_numeric_dtype, is_integer_dtype
 from sklearn.preprocessing import StandardScaler
 from sympy.core.containers import OrderedSet
@@ -18,7 +18,7 @@ def split_features(dataframe: pd.DataFrame) -> Iterable[DiscreteFeature]:
     result = []
     features = {'V' + str(index + 1): column for index, column in enumerate(dataframe.columns)}
     for feature, column in features.items():
-        values = set(dataframe[column])
+        values = dataframe[column].unique()
         result.append(DiscreteFeature(feature, {feature + '_' + str(i): v for i, v in enumerate(values)}))
     return result
 
@@ -60,17 +60,19 @@ def create_ranges(feature: str, dataframe: pd.DataFrame) -> Iterable[Range]:
 
 def expand_ranges(ranges: Iterable[Range]):
     for r1, r2 in zip(ranges[0:-1], ranges[1:]):
-        while r1.upper < r2.lower:
-            r1.expand_right()
-            r2.expand_left()
-        mean = ((r1.upper - r1.std + r2.lower + r2.std) / 2)
+        # Compute the last disjoint bounds directly. Constant groups never
+        # converge under repeated expansion, so use their midpoint.
+        step = r1.std + r2.std
+        distance = r2.lower - r1.upper
+        expansions = max(0, math.ceil(distance / step) - 1) if step else 0
+        mean = (r1.upper + r2.lower + expansions * (r1.std - r2.std)) / 2
         r1.upper = mean
         r2.lower = mean
 
 
 def init_ranges(feature: str, dataframe: pd.DataFrame) -> Iterable[Range]:
     desc = [dataframe[dataframe.iloc[:, -1] == v].describe()[feature] for v in dataframe.iloc[:, -1].unique()]
-    desc = [(d['mean'], d['std']) for d in desc]
+    desc = [(d['mean'], 0.0 if pd.isna(d['std']) else d['std']) for d in desc]
     desc.sort()
     return [Range(d[0], d[1]) for d in desc]
 
@@ -82,7 +84,7 @@ def get_discrete_features_equal_frequency(
         bin_names: List[str] = []
 ) -> Iterable[DiscreteFeature]:
     features = dataframe.columns[:-1] if output else dataframe.columns
-    result = set()
+    result = OrderedSet()
     if bins is None:
         if len(bin_names) > 0:
             bins = len(bin_names)
@@ -124,20 +126,13 @@ def get_discrete_dataset(dataset: pd.DataFrame, discrete_features: Iterable[Disc
     :param sort: alphabetically sort new features
     :return: the new discrete dataset
     """
-    columns_name = [key for feature in discrete_features for key, _ in feature.admissible_values.items()]
-    if sort:
-        columns_name = sorted(columns_name)
-    new_dataset = pd.DataFrame(columns=columns_name)
-    for feature in discrete_features:
-        for index, value in enumerate(dataset[feature.name]):
-            for key, admissible_value in feature.admissible_values.items():
-                new_dataset.loc[index, key] = int(admissible_value.is_in(value))
-
-    for feature in discrete_features:
-        for new_feature in feature.admissible_values.keys():
-            new_dataset[new_feature] = new_dataset[new_feature].astype(str).astype(int)
-
-    return new_dataset
+    columns = {
+        key: [int(condition.is_in(value)) for value in dataset[feature.name]]
+        for feature in discrete_features
+        for key, condition in feature.admissible_values.items()
+    }
+    names = sorted(columns) if sort else list(columns)
+    return pd.DataFrame(columns, columns=names, index=range(len(dataset)), dtype=int)
 
 
 def get_scaled_dataset(dataset: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, tuple[float, float]]]:

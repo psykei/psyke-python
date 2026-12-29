@@ -38,7 +38,7 @@ The following publications about PSyKE can be cited:
 
 ### Visual Fairness Support
 
-> Federico Sabbatini. “A Fairness-Oriented Visual Extension for the PSyKE Platform”, in: AEQUITAS 2025 – 3rd Workshop on Fairness and Bias in AI. To appear on CEUR Workshop Proceedings, 2025
+> Federico Sabbatini. “A Fairness-Oriented Visual Extension for the PSyKE Platform”, in: AEQUITAS 2025 – 3rd Workshop on Fairness and Bias in AI. [CEUR Workshop Proceedings, vol. 4147](https://ceur-ws.org/Vol-4147/paper5.pdf), 2026.
 
 ```bibtex
 @inproceedings{psyke-2025,
@@ -46,12 +46,10 @@ The following publications about PSyKE can be cited:
     author    = {Sabbatini, Federico},
     booktitle = {Proceedings of the 3rd {AEQUITAS} Workshop on Fairness and Bias in AI, Bologna, Italy, October 26, 2025},
     series    = {{CEUR} Workshop Proceedings},
-    volume    = {},
-    pages     = {},
-    year      = {2025},
-    editor    = {},
+    volume    = {4147},
+    year      = {2026},
     publisher = {Sun SITE Central Europe, RWTH Aachen University},
-    url       = {}
+    url       = {https://ceur-ws.org/Vol-4147/paper5.pdf}
 }
 ```
 

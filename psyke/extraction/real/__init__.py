@@ -105,14 +105,6 @@ class REAL(PedagogicalExtractor):
             true_predicates.append(str(feature)) if value == 1 else false_predicates.append(str(feature))
         return Rule(true_predicates, false_predicates)
 
-    def _subset(self, samples: pd.DataFrame, predicate: str) -> (pd.DataFrame, bool):
-        samples_0 = samples.copy()
-        samples_0[predicate].values[:] = 0
-        samples_1 = samples.copy()
-        samples_1[predicate].values[:] = 1
-        samples_all = samples_0.append(samples_1)
-        return samples_all, len(set(self.predictor.predict(samples_all))) == 1
-
     def _extract(self, dataframe: pd.DataFrame) -> Theory:
         self._ruleset = self._get_or_set(HashableDataFrame(dataframe))
         return self._create_theory(dataframe)

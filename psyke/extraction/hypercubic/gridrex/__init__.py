@@ -1,4 +1,4 @@
-from psyke import get_default_random_seed, Target
+from psyke import Target
 from psyke.extraction.hypercubic import Grid, RegressionCube
 from psyke.extraction.hypercubic.gridex import GridEx
 
@@ -9,7 +9,7 @@ class GridREx(GridEx):
     """
 
     def __init__(self, predictor, grid: Grid, min_examples: int, threshold: float, normalization,
-                 seed=get_default_random_seed()):
+                 seed: int | None = None):
         super().__init__(predictor, grid, min_examples, threshold, Target.REGRESSION, None, normalization, seed)
 
     def _default_cube(self, dimensions=None) -> RegressionCube:

@@ -7,7 +7,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, r2_score, mean_squared_error, f1_score, accuracy_score
 from sklearn.preprocessing import PolynomialFeatures
 
-from psyke import Target
+from psyke import Target, get_default_random_seed
 
 
 class GIn:
@@ -23,6 +23,8 @@ class GIn:
         self.slices = slices
         self.min_rules = min_rules
         self.poly = PolynomialFeatures(degree=poly, include_bias=False)
+        if output == Target.REGRESSION:
+            self._expanded_X = self.poly.fit_transform(self.X)
 
         self.alpha = alpha
         self.indpb = indpb
@@ -50,8 +52,8 @@ class GIn:
 
     def _output_estimation(self, mask, to_pred):
         if self.output == Target.REGRESSION:
-            return LinearRegression().fit(self.poly.fit_transform(self.X)[mask], self.y[mask]).predict(
-                self.poly.fit_transform(to_pred))
+            model = LinearRegression().fit(self._expanded_X[mask], self.y[mask])
+            return model.predict(self.poly.transform(to_pred))
         if self.output == Target.CONSTANT:
             return np.mean(self.y[mask])
         if self.output == Target.CLASSIFICATION:
@@ -107,15 +109,16 @@ class GIn:
         return self._score(self.y if self.valid is None else self.valid[1], y_pred),
 
     def __setup(self, warm=False):
-        if not warm:
-            creator.create("FitnessMax", base.Fitness, weights=(1.0,))
-            creator.create("Individual", list, fitness=creator.FitnessMax)
+        if not hasattr(creator, "PsykeIndividual"):
+            creator.create("PsykeFitnessMax", base.Fitness, weights=(1.0,))
+            creator.create("PsykeIndividual", list, fitness=creator.PsykeFitnessMax)
+        individual = creator.Individual if warm and hasattr(creator, "Individual") else creator.PsykeIndividual
 
         self.toolbox = base.Toolbox()
         for f in self.features:
             self.toolbox.register(f, random.uniform, self.X[f].min(), self.X[f].max())
 
-        self.toolbox.register("individual", tools.initCycle, creator.Individual,
+        self.toolbox.register("individual", tools.initCycle, individual,
                               (sum([[getattr(self.toolbox, f) for i in range(s)]
                                     for f, s in zip(self.features, self.slices)], [])), n=1)
 
@@ -135,10 +138,17 @@ class GIn:
 
         self.hof = tools.HallOfFame(1)
 
-    def run(self, n_pop=30, cxpb=0.8, mutpb=0.5, n_gen=50, seed=123):
-        random.seed(seed)
-        pop = self.toolbox.population(n=n_pop)
-        result, log = algorithms.eaSimple(pop, self.toolbox, cxpb=cxpb, mutpb=mutpb, ngen=n_gen,
-                                          stats=self.stats, halloffame=self.hof, verbose=False)
-        self.best = tools.selBest(pop, 1)[0]
+    def run(self, n_pop=30, cxpb=0.8, mutpb=0.5, n_gen=50, seed=None):
+        # DEAP uses Python's global random module internally. Restore the caller's
+        # stream even if an operator fails during training.
+        state = random.getstate()
+        try:
+            random.seed(get_default_random_seed() if seed is None else seed)
+            self.hof.clear()
+            pop = self.toolbox.population(n=n_pop)
+            result, log = algorithms.eaSimple(pop, self.toolbox, cxpb=cxpb, mutpb=mutpb, ngen=n_gen,
+                                              stats=self.stats, halloffame=self.hof, verbose=False)
+        finally:
+            random.setstate(state)
+        self.best = self.hof[0]
         return self.best, self._evaluate()[0], result, log

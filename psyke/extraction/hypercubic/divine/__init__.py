@@ -15,17 +15,16 @@ class DiViNE(HyperCubeExtractor):
     """
 
     def __init__(self, predictor, k: int = 5, patience: int = 15, close_to_center: bool = True,
-                 discretization=None, normalization=None, seed: int = get_default_random_seed()):
+                 discretization=None, normalization=None, seed: int | None = None):
         super().__init__(predictor, Target.CLASSIFICATION, discretization, normalization)
         self.k = k
         self.patience = patience
         self.vicinity_function = DiViNE.closest_to_center if close_to_center else DiViNE.closest_to_corners
-        self.seed = seed
+        self.seed = get_default_random_seed() if seed is None else seed
 
-    @staticmethod
-    def __pop(data: pd.DataFrame, idx: int = None) -> (Point, pd.DataFrame):
+    def __pop(self, data: pd.DataFrame, idx: int = None) -> (Point, pd.DataFrame):
         if idx is None:
-            idx = data.sample(1).index.values[0]
+            idx = data.sample(1, random_state=self._rng).index.values[0]
         t = data.T
         return DiViNE.__to_point(t.pop(idx)), t.T.reset_index(drop=True)
 
@@ -47,7 +46,7 @@ class DiViNE(HyperCubeExtractor):
         return data[count == 1]
 
     def __closest(self, data: pd.DataFrame, cube: GenericCube) -> (Point, pd.DataFrame):
-        return DiViNE.__pop(data, self.vicinity_function(BallTree(data.iloc[:, :-1]), cube))
+        return self.__pop(data, self.vicinity_function(BallTree(data.iloc[:, :-1]), cube))
 
     @staticmethod
     def closest_to_center(tree: BallTree, cube: GenericCube):
@@ -60,8 +59,9 @@ class DiViNE(HyperCubeExtractor):
 
     def _extract(self, dataframe: pd.DataFrame) -> Theory:
         self._surrounding = HyperCube.create_surrounding_cube(dataframe, output=Target.CLASSIFICATION)
-        np.random.seed(self.seed)
-        data = self.__clean(dataframe)
+        self._rng = np.random.RandomState(self.seed)
+        self._hypercubes = []
+        data = self.__clean(dataframe).reset_index(drop=True)
 
         while len(data) > 0:
             discarded = []

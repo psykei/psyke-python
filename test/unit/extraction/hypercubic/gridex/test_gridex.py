@@ -1,4 +1,3 @@
-from psyke import logger
 from parameterized import parameterized_class
 from test.unit import initialize
 import unittest
@@ -7,11 +6,10 @@ import unittest
 @parameterized_class(initialize('gridex'))
 class TestGridEx(unittest.TestCase):
 
-    def test_extract(self):
-        logger.info(self.expected_theory)
-        logger.info(self.extracted_theory)
-        # This test does not pass the ci, however it is not clear to me why (local ok). Could it be non-deterministic?
-        # self.assertTrue(self.expected_theory.equals(self.extracted_theory, False))
+    def test_repeatable_extraction(self):
+        first = self.extracted_theory.to_immutable_theory()
+        self.assertGreater(self.extractor.n_rules, 0)
+        self.assertTrue(first.equals(self.extractor.extract(self.training_set), False))
 
     def test_predict(self):
         if isinstance(self.extracted_test_y_from_theory[0], str):

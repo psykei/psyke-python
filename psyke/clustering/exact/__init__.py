@@ -23,14 +23,14 @@ class ExACT(HyperCubeClustering, ABC):
 
     def __init__(self, depth: int = 2, error_threshold: float = 0.1, output: Target = Target.CONSTANT,
                  gauss_components: int = 2, discretization=None, normalization=None,
-                 seed: int = get_default_random_seed()):
+                 seed: int | None = None):
         super().__init__(output, discretization, normalization)
         self.depth = depth
         self.error_threshold = error_threshold
         self.gauss_components = gauss_components
         self._predictor = KNeighborsClassifier() if output == Target.CLASSIFICATION else KNeighborsRegressor()
         self._predictor.n_neighbors = 1
-        self.seed = seed
+        self.seed = get_default_random_seed() if seed is None else seed
 
     def __eligible_cubes(self, gauss_pred: np.ndarray, node: Node, clusters: int):
         cubes = []
@@ -58,7 +58,8 @@ class ExACT(HyperCubeClustering, ABC):
         )
 
     def fit(self, dataframe: pd.DataFrame):
-        np.random.seed(self.seed)
+        self._target_name = dataframe.columns[-1]
+        self._rng = np.random.RandomState(self.seed)
         self._predictor.fit(dataframe.iloc[:, :-1], dataframe.iloc[:, -1])
         self._surrounding = HyperCube.create_surrounding_cube(dataframe, True, self._output, self._protected_features)
         self._hypercubes = self._iterate(Node(dataframe, self._surrounding))
@@ -83,7 +84,7 @@ class ExACT(HyperCubeClustering, ABC):
         to_split.sort(reverse=True)
         (_, depth, _, node) = to_split.pop()
         data = ExACT._remove_string_label(node.dataframe)
-        gauss_params = select_gaussian_mixture(data.drop(self._protected_features, axis=1), self.gauss_components)
+        gauss_params = select_gaussian_mixture(data.drop(self._protected_features, axis=1), self.gauss_components, self._rng)
         return node, depth, gauss_params[2].predict(data.drop(self._protected_features, axis=1)), gauss_params
 
     def _iterate(self, surrounding: Node) -> Iterable[HyperCube]:
@@ -103,7 +104,7 @@ class ExACT(HyperCubeClustering, ABC):
             node.left = Node(node.dataframe[~indices], node.cube)
 
             if depth < self.depth and cube.diversity > self.error_threshold:
-                to_split.append((cube.diversity, depth + 1, np.random.uniform(), node.right))
+                to_split.append((cube.diversity, depth + 1, self._rng.uniform(), node.right))
         return self._node_to_cubes(surrounding)
 
     def _node_to_cubes(self, root: Node) -> list[ClosedCube]:

@@ -5,10 +5,9 @@ from typing import Iterable
 import numpy as np
 import pandas as pd
 
-from psyke.utils import Target, get_default_random_seed
+from psyke.utils import Target
 from psyke.clustering.exact import ExACT
 from psyke.extraction.hypercubic import Node, HyperCube, ClosedCube
-from psyke.clustering.utils import select_gaussian_mixture
 
 
 class CREAM(ExACT):
@@ -17,7 +16,7 @@ class CREAM(ExACT):
     """
 
     def __init__(self, depth: int, error_threshold: float, output: Target = Target.CONSTANT, gauss_components: int = 5,
-                 discretization=None, normalization=None, seed: int = get_default_random_seed()):
+                 discretization=None, normalization=None, seed: int | None = None):
         super().__init__(depth, error_threshold, output, gauss_components, discretization, normalization, seed)
 
     def __eligible_cubes(self, gauss_pred: np.ndarray, node: Node, clusters: int):
@@ -58,7 +57,7 @@ class CREAM(ExACT):
 
             if depth < self.depth:
                 to_split += [
-                    (error, depth + 1, np.random.uniform(), n) for (n, error) in
+                    (error, depth + 1, self._rng.uniform(), n) for (n, error) in
                     zip(node.children, [right[0].diversity, left[0].diversity]) if error > self.error_threshold
                 ]
         return self._node_to_cubes(surrounding)

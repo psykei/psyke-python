@@ -254,9 +254,9 @@ class FeatureRanker:
 
 
 class Grid:
-    def __init__(self, iterations: int = 1, strategy: Strategy | Iterable[Strategy] = FixedStrategy()):
+    def __init__(self, iterations: int = 1, strategy: Strategy | Iterable[Strategy] | None = None):
         self.iterations = iterations
-        self.strategy = strategy
+        self.strategy = FixedStrategy() if strategy is None else strategy
 
     def make_fair(self, features: Iterable[str]):
         if isinstance(self.strategy, Strategy):

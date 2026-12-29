@@ -220,8 +220,14 @@ class HyperCube:
             return '*'
         raise Exception('Too many limits for this feature')
 
-    def create_samples(self, n: int = 1) -> pd.DataFrame:
-        return pd.DataFrame([self._create_tuple() for _ in range(n)])
+    def create_samples(self, n: int = 1, rng=None) -> pd.DataFrame:
+        if n <= 0 or not self._dimensions:
+            return pd.DataFrame()
+        if rng is None:
+            rng = np.random.RandomState(get_default_random_seed())
+        lower, upper = zip(*self._dimensions.values())
+        values = rng.uniform(lower, upper, size=(n, len(lower)))
+        return pd.DataFrame(values, columns=list(self._dimensions))
 
     @staticmethod
     def check_overlap(to_check: Iterable[HyperCube], hypercubes: Iterable[HyperCube]) -> bool:
@@ -279,9 +285,6 @@ class HyperCube:
         if output == Target.REGRESSION:
             return RegressionCube(dimensions)
         return HyperCube(dimensions)
-
-    def _create_tuple(self) -> dict:
-        return {k: np.random.uniform(self[k][0], self[k][1]) for k in self._dimensions.keys()}
 
     @staticmethod
     def cube_from_point(point: dict[str, float], output=None) -> GenericCube:
@@ -436,12 +439,12 @@ class HyperCube:
     def update(self, dataset: pd.DataFrame, predictor=None) -> None:
         idx = self.filter_indices(dataset.iloc[:, :-1])
         filtered = dataset.iloc[idx, :-1]
-        if len(filtered > 0):
+        if not filtered.empty:
             predictions = dataset.iloc[idx, -1] if predictor is None else predictor.predict(filtered)
             self._output = np.mean(predictions)
             self._diversity = np.std(predictions)
             self._error = (abs(predictions - self._output)).mean()
-            means = filtered.describe().loc['mean']
+            means = filtered.mean()
             self._barycenter = Point(means.index.values, means.values)
 
     # TODO: why this is not a property?
@@ -456,11 +459,11 @@ class RegressionCube(HyperCube):
     def update(self, dataset: pd.DataFrame, predictor=None) -> None:
         idx = self.filter_indices(dataset.iloc[:, :-1])
         filtered = dataset.iloc[idx, :-1]
-        if len(filtered > 0):
+        if not filtered.empty:
             predictions = dataset.iloc[idx, -1] if predictor is None else predictor.predict(filtered)
             self._output.fit(filtered, predictions)
             self._diversity = self._error = (abs(self._output.predict(filtered) - predictions)).mean()
-            means = filtered.describe().loc['mean']
+            means = filtered.mean()
             self._barycenter = Point(means.index.values, means.values)
 
     def copy(self) -> RegressionCube:
@@ -496,11 +499,11 @@ class ClassificationCube(HyperCube):
     def update(self, dataset: pd.DataFrame, predictor=None) -> None:
         idx = self.filter_indices(dataset.iloc[:, :-1])
         filtered = dataset.iloc[idx, :-1]
-        if len(filtered > 0):
+        if not filtered.empty:
             predictions = dataset.iloc[idx, -1] if predictor is None else predictor.predict(filtered)
             self._output = mode(predictions)
             self._diversity = self._error = 1 - sum(p == self.output for p in predictions) / len(predictions)
-            means = filtered.describe().loc['mean']
+            means = filtered.mean()
             self._barycenter = Point(means.index.values, means.values)
 
     def copy(self) -> ClassificationCube:

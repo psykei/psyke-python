@@ -16,15 +16,16 @@ class GridEx(HyperCubeExtractor):
     """
 
     def __init__(self, predictor, grid: Grid, min_examples: int, threshold: float, output: Target = Target.CONSTANT,
-                 discretization=None, normalization=None, seed: int = get_default_random_seed()):
+                 discretization=None, normalization=None, seed: int | None = None):
         super().__init__(predictor, Target.CLASSIFICATION if isinstance(predictor, ClassifierMixin) else output,
                          discretization, normalization)
         self.grid = grid
         self.min_examples = min_examples
         self.threshold = threshold
-        np.random.seed(seed)
+        self.seed = get_default_random_seed() if seed is None else seed
 
     def _extract(self, dataframe: pd.DataFrame) -> Theory:
+        self._rng = np.random.RandomState(self.seed)
         self._hypercubes = []
         self._surrounding = HyperCube.create_surrounding_cube(dataframe, output=self._output)
         self._surrounding.init_diversity(2 * self.threshold)
@@ -51,7 +52,7 @@ class GridEx(HyperCubeExtractor):
                 cube.update_dimension(f, p[i])
             n = cube.count(dataframe)
             if n > 0 or keep_empty:
-                fake = pd.concat([fake, cube.create_samples(self.min_examples - n)])
+                fake = pd.concat([fake, cube.create_samples(self.min_examples - n, self._rng)])
                 cube.update(fake, self.predictor)
                 to_split.append(cube)
         return to_split, fake
