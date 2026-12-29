@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="82" height="82" viewBox="0 0 82 82">
+  <title id="title">PSyKE — Symbolic Knowledge Extraction</title>
+  <g transform="translate(2.5 5) scale(1)">
+    <path d="M10 7V65 M10 36H15L44 7M15 36L44 65" fill="none" stroke="#B6A1FF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="10" cy="7" r="9.5" fill="#B6A1FF"/>
+    <circle cx="10" cy="65" r="9.5" fill="#B6A1FF"/>
+    <circle cx="44" cy="7" r="9.5" fill="#B6A1FF"/>
+    <circle cx="44" cy="65" r="9.5" fill="#B6A1FF"/>
+    <path d="M37 36H68 M57 25L68 36L57 47" fill="none" stroke="#FF9364" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
