@@ -1,6 +1,9 @@
-# PSyKE
-
-![PSyKE Logo](.img/logo-wide.png)
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/psykei/psyke-python/master/.img/logo-wide-dark.svg">
+    <img src="https://raw.githubusercontent.com/psykei/psyke-python/master/.img/logo-wide.svg" alt="PSyKE" width="322">
+  </picture>
+</h1>
 
 Quick links:
 * [Home Page](https://apice.unibo.it/xwiki/bin/view/PSyKE/)
