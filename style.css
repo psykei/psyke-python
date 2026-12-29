@@ -554,3 +554,14 @@ footer {
     margin-top: 22px;
   }
 }
+#fidelity table:first-of-type :nth-child(2) {
+  text-align: left;
+}
+#fidelity table:first-of-type td:last-child {
+  white-space: nowrap;
+}
+@media (max-width: 380px) {
+  #fidelity table {
+    font-size: 12px;
+  }
+}
