@@ -50,7 +50,7 @@ class CartPredictor:
         if hasattr(self._predictor, 'classes_'):
             return self._predictor.classes_[np.argmax(self._predictor.tree_.value[node])]
         else:
-            return self._predictor.tree_.value[node]
+            return self._predictor.tree_.value[node].item()
 
     def __path(self, node: int, path=None) -> Iterable[tuple[int, bool]]:
         path = [] if path is None else path

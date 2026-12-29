@@ -17,7 +17,7 @@ class ITER(HyperCubeExtractor):
 
     def __init__(self, predictor, min_update, n_points, max_iterations, min_examples, threshold, fill_gaps,
                  ignore_dimensions: Iterable, normalization, output: Target = Target.CONSTANT,
-                 seed=get_default_random_seed()):
+                 seed: int | None = None):
         super().__init__(predictor, output, normalization=normalization)
         if output is Target.REGRESSION:
             raise NotImplementedError
@@ -31,7 +31,7 @@ class ITER(HyperCubeExtractor):
         self.fill_gaps = fill_gaps
         self._output = Target.CLASSIFICATION if isinstance(predictor, ClassifierMixin) else \
             output if output is not None else Target.CONSTANT
-        self.seed = seed
+        self.seed = get_default_random_seed() if seed is None else seed
         self.ignore_dimensions = ignore_dimensions if ignore_dimensions is not None else []
 
     def make_fair(self, features: Iterable[str]):
@@ -42,7 +42,7 @@ class ITER(HyperCubeExtractor):
         expansions = []
         for limit in cubes:
             count = limit.cube.count(dataframe)
-            dataframe = pd.concat([dataframe, limit.cube.create_samples(self.min_examples - count)])
+            dataframe = pd.concat([dataframe, limit.cube.create_samples(self.min_examples - count, self._rng)])
             limit.cube.update(dataframe, self.predictor)
             expansions.append(Expansion(
                 limit.cube, limit.feature, limit.direction,
@@ -86,7 +86,9 @@ class ITER(HyperCubeExtractor):
             limit = cube.check_limits(feature)
             if limit == '*':
                 continue
-            for x in {'-', '+'} - {limit}:
+            for x in ('-', '+'):
+                if x == limit:
+                    continue
                 tmp_cubes += self._create_temp_cube(cube, min_updates, hypercubes, feature, x)
         return tmp_cubes
 
@@ -150,7 +152,6 @@ class ITER(HyperCubeExtractor):
 
     def _iterate(self, dataframe: pd.DataFrame, hypercubes: Iterable[GenericCube], min_updates: Iterable[MinUpdate],
                  left_iteration: int) -> int:
-        np.random.seed(self.seed)
         iterations = 0
         to_expand = [cube for cube in hypercubes if cube.limit_count < (len(dataframe.columns) - 1) * 2]
         while (len(to_expand) > 0) and (iterations < left_iteration):
@@ -170,6 +171,8 @@ class ITER(HyperCubeExtractor):
         return cube.overlap(hypercubes)
 
     def _extract(self, dataframe: pd.DataFrame) -> Theory:
+        self._rng = np.random.RandomState(self.seed)
+        self.n_points = self._init_points
         min_updates = self._initialize(dataframe)
         temp_train = dataframe.copy()
         fake = dataframe.copy()

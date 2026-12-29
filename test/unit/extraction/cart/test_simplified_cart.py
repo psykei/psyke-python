@@ -1,14 +1,9 @@
-from typing import Callable
-
 import numpy as np
 from parameterized import parameterized_class
 from sklearn.model_selection import train_test_split
-from tuprolog.solve.prolog import prolog_solver
-from tuprolog.theory import mutable_theory
 
 from psyke import Extractor
-from psyke.utils import get_default_precision
-from psyke.utils.logic import data_to_struct, get_in_rule, get_not_in_rule
+from psyke.utils import get_default_precision, get_default_random_seed
 from test import get_dataset, get_model
 import unittest
 
@@ -24,7 +19,7 @@ class TestSimplifiedCart(unittest.TestCase):
     def test_equality(self):
         dataset = get_dataset(self.dataset)
         dataset = dataset.reindex(sorted(dataset.columns[:-1]) + [dataset.columns[-1]], axis=1)
-        train, test = train_test_split(dataset, test_size=0.5)
+        train, test = train_test_split(dataset, test_size=0.5, random_state=get_default_random_seed())
         tree, _ = get_model(self.predictor, {})
         tree.fit(train.iloc[:, :-1], train.iloc[:, -1])
         extractor = Extractor.cart(tree, simplify=False)

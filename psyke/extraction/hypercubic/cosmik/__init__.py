@@ -15,28 +15,27 @@ class COSMiK(HyperCubeExtractor):
 
     def __init__(self, predictor, max_components: int = 4, k: int = 5, patience: int = 15, close_to_center: bool = True,
                  output: Target = Target.CONSTANT, discretization=None, normalization=None,
-                 seed: int = get_default_random_seed()):
-        super().__init__(predictor, Target.REGRESSION, discretization, normalization)
+                 seed: int | None = None):
+        super().__init__(predictor, output, discretization, normalization)
         self.max = max_components
         self.k = k
         self.patience = patience
         self.output = output
         self.close_to_center = close_to_center
-        self.seed = seed
+        self.seed = get_default_random_seed() if seed is None else seed
 
     def _extract(self, dataframe: pd.DataFrame) -> Theory:
-        np.random.seed(self.seed)
+        self._surrounding = HyperCube.create_surrounding_cube(dataframe, output=self._output)
+        rng = np.random.RandomState(self.seed)
         X, y = dataframe.iloc[:, :-1], dataframe.iloc[:, -1]
 
-        _, n, _ = select_gaussian_mixture(dataframe, self.max)
-        gmm = GaussianMixture(n)
+        _, n, _ = select_gaussian_mixture(dataframe, self.max, rng)
+        gmm = GaussianMixture(n, random_state=rng)
         gmm.fit(X, y)
 
         divine = Extractor.divine(gmm, self.k, self.patience, self.close_to_center,
-                                  self.discretization, self.normalization)
-        df = X.join(pd.DataFrame(gmm.predict(X)))
-        df.columns = dataframe.columns
-        divine.extract(df)
+                                  self.discretization, self.normalization, seed=self.seed)
+        divine.extract(dataframe)
 
         self._hypercubes = [HyperCube(cube.dimensions.copy()) if self.output == Target.CONSTANT else
                             RegressionCube(cube.dimensions.copy()) for cube in divine._hypercubes]

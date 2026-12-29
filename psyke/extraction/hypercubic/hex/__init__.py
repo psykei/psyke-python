@@ -5,7 +5,7 @@ from typing import Iterable
 import numpy as np
 import pandas as pd
 
-from psyke import get_default_random_seed, Target
+from psyke import Target
 from psyke.extraction.hypercubic import Grid, HyperCube, GenericCube, ClassificationCube
 from psyke.extraction.hypercubic.gridex import GridEx
 
@@ -64,7 +64,7 @@ class HEx(GridEx):
                    [(c, depth) for c in self.permanent_children(dataframe)]
 
     def __init__(self, predictor, grid: Grid, min_examples: int, threshold: float, output: Target = Target.CONSTANT,
-                 discretization=None, normalization=None, seed: int = get_default_random_seed()):
+                 discretization=None, normalization=None, seed: int | None = None):
         super().__init__(predictor, grid, min_examples, threshold, output, discretization, normalization, seed)
         self._default_surrounding_cube = True
 

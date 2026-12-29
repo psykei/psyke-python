@@ -5,14 +5,17 @@ from sklearn.cluster import DBSCAN
 from sklearn.mixture import GaussianMixture
 from sklearn.neighbors import NearestNeighbors
 
+from psyke.utils import get_default_random_seed
 
-def select_gaussian_mixture(data: pd.DataFrame, max_components) -> tuple[float, int, GaussianMixture]:
-    components = range(2, max_components + 1)
-    try:
-        models = [GaussianMixture(n_components=n).fit(data) for n in components if n <= len(data)]
-    except ValueError:
-        print(len(data))
-    return min([(m.bic(data) / (i + 2), (i + 2), m) for i, m in enumerate(models)])
+
+def select_gaussian_mixture(data: pd.DataFrame, max_components: int, random_state=None) -> tuple[float, int, GaussianMixture]:
+    if min(len(data), max_components) < 2:
+        raise ValueError('Gaussian mixture selection requires at least two samples and two components')
+    if random_state is None:
+        random_state = np.random.RandomState(get_default_random_seed())
+    models = (GaussianMixture(n_components=n, random_state=random_state).fit(data)
+              for n in range(2, min(max_components, len(data)) + 1))
+    return min((model.bic(data) / model.n_components, model.n_components, model) for model in models)
 
 
 def select_dbscan_epsilon(data: pd.DataFrame, clusters: int) -> float:

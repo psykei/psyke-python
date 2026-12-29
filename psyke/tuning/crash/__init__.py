@@ -4,7 +4,7 @@ import pandas as pd
 
 from psyke.tuning import Objective, SKEOptimizer
 from psyke.tuning.orchid import OrCHiD
-from psyke.utils import Target
+from psyke.utils import Target, get_default_random_seed
 
 
 class CRASH(SKEOptimizer):
@@ -31,8 +31,9 @@ class CRASH(SKEOptimizer):
         best = None
 
         for gauss_components in range(2, self.max_gauss_components + 1):
-            data = self.dataframe.sample(n=gauss_components * 100) if gauss_components * 100 < len(self.dataframe) \
-                else self.dataframe
+            data = self.dataframe
+            if gauss_components * 100 < len(data):
+                data = data.sample(n=gauss_components * 100, random_state=get_default_random_seed())
             current_params = self.__search_components(data, algorithm, gauss_components)
             current_best = self._best(current_params)[1]
             if best is not None and self._score(best) <= self._score(current_best):

@@ -32,12 +32,6 @@ def initialize(file: str) -> list[dict[str:Theory]]:
             test_set_for_predictor = get_discrete_dataset(test_set.iloc[:, :-1], schema) \
                 .join(test_set.iloc[:, -1].reset_index(drop=True))
 
-        # Handle Cart tests.
-        # Cart needs to inspect the tree of the predictor.
-        # Unfortunately onnx does not provide a method to do that.
-        #if row['predictor'].lower() not in ['dtc', 'dtr']:
-        #    params['predictor'] = Predictor.load_from_onnx(str(get_predictor_path(row['predictor'])))
-        #else:
         predictor, fitted = get_model(row['predictor'], {})
         if not fitted:
             predictor.fit(training_set.iloc[:, :-1], training_set.iloc[:, -1])
@@ -45,8 +39,8 @@ def initialize(file: str) -> list[dict[str:Theory]]:
 
         # Handle GridEx tests
         # TODO: this is algorithm specific therefore it should be handled inside the algorithm itself.
-        if 'grid' in row.keys() and bool:
-            strategy, n = eval(row['strategies'])
+        if row.get('grid'):
+            strategy, n = ast.literal_eval(row['strategies'])
             if strategy == "F":
                 params['grid'] = Grid(int(row['grid']), FixedStrategy(n))
             else:
@@ -71,6 +65,7 @@ def initialize(file: str) -> list[dict[str:Theory]]:
             'extracted_test_y_from_theory': np.array(expected),
             'extracted_test_y_from_extractor': np.array(predictions),
             'test_set': test_set,
+            'training_set': training_set,
             'expected_theory': parse_theory(row['theory'] + '.') if row['theory'] != '' else None,
             'discretization': schema
         }

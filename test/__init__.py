@@ -1,23 +1,23 @@
 from __future__ import annotations
 
-from typing import Iterable, Union
+from typing import TYPE_CHECKING, Iterable, Union
 import numpy as np
 import onnxruntime
 import pandas as pd
-from keras import Input, Model
-from keras.src.layers import Dense
-from onnxconverter_common import FloatTensorType, Int64TensorType, StringTensorType, DataType
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
-from tensorflow.random import set_seed
 from psyke.schema import DiscreteFeature, Value
 from psyke.utils import get_default_random_seed
 from sklearn.datasets import load_iris
 from psyke import Extractor
 from psyke.utils.dataframe import get_discrete_features_supervised
-from test.resources.datasets import open_dataset
+from test.resources.datasets import get_dataset_path
 from test.resources.predictors import PATH, get_predictor_path
+
+if TYPE_CHECKING:
+    from keras import Model
+    from onnxconverter_common import DataType
 
 REQUIRED_PREDICTORS: str = PATH / '.required.csv'
 LE = '=<'
@@ -43,23 +43,27 @@ def get_extractor(extractor_type: str, parameters: dict):
 
 def get_model(model_type: str, parameters: dict):
     if model_type.lower() == 'rfr':
-        return RandomForestRegressor(**parameters, random_state=np.random.seed(get_default_random_seed())), False
+        return RandomForestRegressor(**parameters, random_state=get_default_random_seed()), False
     elif model_type.lower() == 'knnc':
         return KNeighborsClassifier(**parameters), False
     elif model_type.lower() == 'dtc':
-        return DecisionTreeClassifier(max_depth=3, random_state=np.random.seed(get_default_random_seed())), False
+        return DecisionTreeClassifier(max_depth=3, random_state=get_default_random_seed()), False
     elif model_type.lower() == 'dtr':
-        return DecisionTreeRegressor(max_depth=3, random_state=np.random.seed(get_default_random_seed())), False
+        return DecisionTreeRegressor(max_depth=3, random_state=get_default_random_seed()), False
     elif model_type.lower() == 'nn':
-        return get_simple_neural_network(**parameters, random_state=np.random.seed(get_default_random_seed())), False
+        return get_simple_neural_network(**parameters, random_state=get_default_random_seed()), False
     else:
         return Predictor.load_from_onnx(str(get_predictor_path(model_type))), True
 
 
 def get_simple_neural_network(input: int = 4, output: int = 3, layers: int = 3, neurons: int = 32,
-                              random_state: int = np.random.seed(get_default_random_seed())) -> Model:
-    set_seed(random_state)
-    input_layer = Input(input)
+                              random_state: int | None = None) -> Model:
+    from keras import Input, Model
+    from keras.layers import Dense
+    from keras.utils import set_random_seed
+
+    set_random_seed(get_default_random_seed() if random_state is None else random_state)
+    input_layer = Input(shape=(input,))
     x = input_layer
     for _ in range(layers-1):
         x = Dense(neurons, activation='relu')(x)
@@ -71,8 +75,8 @@ def get_simple_neural_network(input: int = 4, output: int = 3, layers: int = 3, 
 
 def get_dataset(name: str):
     if name.lower() == 'house':
-        x = pd.read_csv(open_dataset('houseX'), index_col=[0])
-        y = pd.read_csv(open_dataset('housey'), index_col=[0]).MedHouseVal
+        x = pd.read_csv(get_dataset_path('houseX'), index_col=[0])
+        y = pd.read_csv(get_dataset_path('housey'), index_col=[0]).MedHouseVal
         normalized_x = _normalize_data(x)
         normalized_y = _normalize_data(y)
         return normalized_x.join(normalized_y)
@@ -109,19 +113,6 @@ class Predictor:
     def load_from_onnx(file: str) -> Predictor:
         return Predictor(onnxruntime.InferenceSession(file), True)
 
-    #def save_to_onnx(self, file, initial_types: list[tuple[str, DataType]]):
-    #    file = str(file) + '.onnx'
-    #    if not self._from_file_onnx:
-    #        if os.path.exists(file):
-    #            os.remove(file)
-    #        if isinstance(self._model, Model):
-    #            save(self._model, "tmp_model")
-    #            os.system("python -m tf2onnx.convert --saved-model tmp_model --output " + file)
-    #        else:
-    #            onnx_predictor = convert_sklearn(self._model, initial_types=initial_types)
-    #            with open(file, 'wb') as f:
-    #                f.write(onnx_predictor.SerializeToString())
-
     def predict(self, dataset: pd.DataFrame | np.ndarray) -> Iterable:
         array = dataset.to_numpy() if isinstance(dataset, pd.DataFrame) else dataset
         if self._from_file_onnx:
@@ -132,7 +123,7 @@ class Predictor:
             elif array.dtype == 'int64' or array.dtype == 'int32':
                 tensor_type = np.int64
             else:
-                tensor_type = np.str
+                tensor_type = np.str_
             pred_onx = self._model.run([label_name], {input_name: array.astype(tensor_type)})[0]
             return [prediction for plist in pred_onx for prediction in plist] if isinstance(pred_onx[0], list) \
                 else [prediction for prediction in pred_onx]
@@ -142,6 +133,8 @@ class Predictor:
     # TODO: to be improved, make it more flexible
     @staticmethod
     def get_initial_types(dataset: pd.DataFrame | np.ndarray) -> list[tuple[str, DataType]]:
+        from onnxconverter_common import FloatTensorType, Int64TensorType, StringTensorType
+
         array = dataset.to_numpy() if isinstance(dataset, pd.DataFrame) else dataset
         name = ''
         for column in dataset.columns:
