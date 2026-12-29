@@ -8,7 +8,11 @@ Quick links:
 * [PyPi Repository](https://pypi.org/project/psyke/)
 * [Issues](https://github.com/psykei/psyke-python/issues)
 
+See the [research guide](RESEARCH.md) for papers, applications and links to the implementations.
+
 ## Latest Releases
+
+* PSyKE 1.1 adds [Born Again Trees](docs/born-again.md) for classification and regression, repeatable extraction with explicit seeds, and corrected regression scores on normalized data.
 
 * PSyKE 1.0: Compatibility with Python 3.11.x
 * PSyKE 0.10: New genetic algorithms for knowledge extraction
@@ -23,7 +27,7 @@ is intended as a library for extracting symbolic knowledge (in the form of logic
 
 More precisely, PSyKE offers a general purpose API for knowledge extraction, and a number of different algorithms implementing it,
 supporting both classification and regression problems.
-The extracted knowledge consists of a Prolog theory (i.e., a list of Horn clauses) or an OWL ontology containing SWRL rules.
+The extracted knowledge consists of a Prolog theory (i.e., a list of Horn clauses) in the Python API. The [Semantic Web extension](CITATION.md#semantic-web-support) is described separately.
 
 PSyKE relies on [2ppy](https://github.com/tuProlog/2ppy) (tuProlog in Python) for logic support, which in turn is based on the [2p-Kt](https://github.com/tuProlog/2p-kt) logic ecosystem.
 
@@ -43,7 +47,9 @@ _(ii)_ a set of feature descriptors, and it provides two methods:
 * `extract`: returns a logic theory given a dataset;
 * `predict`: predicts a value using the extracted rules (instead of the original predictor).
 
-Currently, the supported extraction algorithms are:
+Selected extraction algorithms include:
+
+* [Born Again Trees](docs/born-again.md) query the predictor on fresh examples at each node and export a depth-limited rule set.
 * [CART](https://doi.org/10.1201/9781315139470),
 straightforward extracts rules from both classification and regression decision trees;
 * Classification:
@@ -62,7 +68,9 @@ straightforward extracts rules from both classification and regression decision 
   
 Users may exploit the PEDRO algorithm, included in PSyKE, to tune the optimal values for GridEx and GridREx hyper-parameters.
 
-We are working on PSyKE to extend its features to encompass explainable clustering tasks, as well as to make more general-purpose the supported extraction algorithms (e.g., by adding classification support to GridEx and GridREx).
+For clustering, see `Clustering.exact` and `Clustering.cream`. ITER and GridEx also support classification.
+
+For reproducible experiments, pass a fixed `seed` to stochastic extractors and seed the oracle separately. Use the same input order and library versions. DEAP uses global Python random state internally. GIn restores this state on exit, but concurrent runs should use separate processes.
 
 ## Users
 
@@ -75,12 +83,8 @@ pip install psyke
 
 #### Requirements
 
-Please refer to the [requirements file](https://github.com/psykei/psyke-python/blob/master/requirements.txt)
-
-##### Test requirements
-* `skl2onnx`
-* `onnxruntime`
-* `parameterized`
+Use Python 3.11 or 3.12 with a JDK (CI uses Temurin 17). Set `JAVA_HOME` before importing PSyKE.
+See [pyproject.toml](pyproject.toml) for runtime dependencies. The optional `predictors` extra installs tools for creating neural predictors.
 
 Once installed, it is possible to create an extractor from a predictor 
 (e.g. Neural Network, Support Vector Machine, K-Nearest Neighbours, Random Forest, etc.)
@@ -116,12 +120,15 @@ iris(PetalLength8, PetalWidth8, SepalLength8, SepalWidth8, setosa) :- true.
 
 ## Developers
 
-Working with PSyKE codebase requires a number of tools to be installed:
-* Python 3.11
-  + Python version >= `3.12.x` are currently __not__ supported
+From a source checkout with a virtual environment activated, run
 
-* JDK 11+ (please ensure the `JAVA_HOME` environment variable is properly configured)
-* Git 2.20+
+```bash
+git submodule update --init --recursive
+python -m pip install -e ".[test]"
+python -m unittest discover -s test -t .
+```
+
+The suite uses the checked-in ONNX predictors from `test/resources`. CI never pushes changes to the submodule.
 
 ### Develop PSyKE with PyCharm
 
