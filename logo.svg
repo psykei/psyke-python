@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title" width="325" height="111" viewBox="0 0 325 111">
+  <title id="title">PSyKE — Symbolic Knowledge Extraction</title>
+  <g transform="translate(6 9) scale(1)">
+    <g fill-rule="evenodd">
+      <path d="M0 72V0H30C45 0 56 9 56 24S45 48 30 48H14V72Z M14 13V35H29C37 35 42 31 42 24S37 13 29 13Z" fill="#201D32"/>
+      <g transform="translate(61 0) scale(1)">
+        <path d="M55 19L41 23C39 16 34 11.5 26 11.5C19 11.5 15 15 15 19.5C15 24 18 26 25 28L37 31C50 34 56 40 56 51C56 65 44 73.5 28 73.5C12 73.5 2 65 0 52L14 48C16 57 21 61 29 61C37 61 42 57.5 42 52.5C42 48 39 46 32 44L20 41C7 38 1 32 1 21C1 8 11 -1.5 27 -1.5C42 -1.5 51 6 55 19Z" fill="#201D32"/>
+      </g>
+      <g transform="translate(120 0) scale(1)">
+        <path d="M0 18H15L29 55L42 18H56L33 79C29 90 23 95 12 95H6V83H12C17 83 19 81 21 76L22 73Z" fill="#201D32"/>
+      </g>
+      <g transform="translate(184 0) scale(1)">
+        <path d="M10 7V65 M10 36H15L44 7M15 36L44 65" fill="none" stroke="#583BB8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="10" cy="7" r="9.5" fill="#583BB8"/>
+        <circle cx="10" cy="65" r="9.5" fill="#583BB8"/>
+        <circle cx="44" cy="7" r="9.5" fill="#583BB8"/>
+        <circle cx="44" cy="65" r="9.5" fill="#583BB8"/>
+        <path d="M37 36H68 M57 25L68 36L57 47" fill="none" stroke="#EE5929" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(264 0) scale(1)">
+        <path d="M0 0H48V13H14V29H45V42H14V59H49V72H0Z" fill="#583BB8"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -74,7 +74,6 @@ a:hover {
 header,
 footer,
 nav,
-.brand,
 .links,
 .bar,
 .demo-top,
@@ -104,14 +103,10 @@ footer a:hover {
   color: var(--accent);
   text-decoration: underline;
 }
-.brand {
-  font-size: 28px;
-  letter-spacing: -0.06em;
-  gap: 9px;
-  font-weight: 800;
-}
 .brand img {
-  width: 39px;
+  display: block;
+  height: 46px;
+  width: auto;
 }
 nav,
 footer {
