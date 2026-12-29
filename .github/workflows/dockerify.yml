@@ -1,45 +1,31 @@
 name: dockerify
 on:
   workflow_run:
-    workflows:
-      - deploy
-    types:
-      - completed
-    branches:
-      - master
-      - develop
-env:
-  PROJECT_NAME: psyke-python
-  WORKFLOW: dockerify
-  RETRY_TIME: 5m
-  MAX_RETRIES: 3
+    workflows: [deploy]
+    types: [completed]
+
+permissions:
+  contents: read
+
 jobs:
   dockerify:
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
-    name: Dockerify with Jupyter support
     steps:
-      - name: Docker Login
-        run: docker login -u ${{ secrets.DOCKERHUB_USERANAME }} -p ${{ secrets.DOCKERHUB_PASSWORD }}
-
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@v7
         with:
-          fetch-depth: 0 # all history
+          ref: ${{ github.event.workflow_run.head_sha }}
           submodules: recursive
-
-      - name: Get All Tags
-        run: git fetch --tags -f
-
-      - name: Get Version
-        id: get-version
-        run: echo ::set-output name=version::$(python setup.py get_project_version | tail -n 1)
-
-      - name: Create Docker Image
-        run: ./.github/scripts/retry.sh "docker build -t pikalab/psyke:$PSYKE_VERSION --build-arg PSYKE_VERSION=$PSYKE_VERSION ."
-        shell: bash
+          persist-credentials: false
+      - name: Build Jupyter image
+        run: |
+          version=$(python3 -c 'import pathlib,tomllib; print(tomllib.loads(pathlib.Path("pyproject.toml").read_text())["project"]["version"])')
+          echo "IMAGE=pikalab/psyke:$version" >> "$GITHUB_ENV"
+          docker build --build-arg PSYKE_VERSION="$version" -t "pikalab/psyke:$version" .
+      - name: Push image
         env:
-          PSYKE_VERSION: '${{ steps.get-version.outputs.version }}'
-
-      - name: Push Image on Docker Hub
-        run: docker push pikalab/psyke:${{ steps.get-version.outputs.version }}
+          DOCKER_USER: ${{ secrets.DOCKERHUB_USERANAME }}
+          DOCKER_PASSWORD: ${{ secrets.DOCKERHUB_PASSWORD }}
+        run: |
+          echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USER" --password-stdin
+          docker push "$IMAGE"

@@ -1,36 +1,43 @@
 {
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:base",
+    "config:recommended",
     ":rebaseStalePrs",
-    ":semanticCommits",
-    "docker:disable"
+    ":semanticCommits"
   ],
-  "assignees": [
-    "MatteoMagnini"
-  ],
-  "automerge": true,
   "dependencyDashboard": true,
-  "git-submodules": {
-    "enabled": true
-  },
-  "includeForks": true,
+  "platformAutomerge": false,
+  "automergeType": "pr",
+  "separateMinorPatch": true,
   "packageRules": [
     {
-      "description": "Updates to GitHub Actions should be tagged as 'ci'",
-      "matchPaths": [
-        ".github/workflows/*.yml",
-        ".github/workflows/*.yaml"
+      "matchManagers": [
+        "github-actions"
       ],
       "semanticCommitType": "ci"
     },
     {
-      "matchPackageNames": ["net.sourceforge.plantuml:plantuml"],
-      "allowedVersions": "/^1\\./"
+      "description": "Merge tested maintenance updates only",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "automerge": true
+    },
+    {
+      "matchPackageNames": [
+        "python"
+      ],
+      "allowedVersions": "<3.13"
     }
   ],
-  "prConcurrentLimit": 25,
-  "prHourlyLimit": 0,
-  "separateMajorMinor": true,
-  "separateMinorPatch": true,
-  "separateMultipleMajor": true
+  "assignees": [
+    "MatteoMagnini"
+  ],
+  "git-submodules": {
+    "enabled": true
+  },
+  "forkProcessing": "enabled"
 }

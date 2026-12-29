@@ -1,4 +1,2 @@
-include VERSION
-exclude test/*
-exclude demo/*
-exclude main.py
+include RESEARCH.md
+prune test
