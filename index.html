@@ -9,8 +9,8 @@
     />
     <title>PSyKE · Symbolic knowledge extraction in Python</title>
     <link rel="icon" href="mark.svg" />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="style.css?v=2" />
+    <script defer src="app.js?v=2"></script>
   </head>
   <body id="top" class="ke">
     <a class="skip" href="#quickstart">Skip to quickstart</a>
@@ -18,7 +18,7 @@
       <a class="brand" href="#top"><img src="mark.svg" alt="" />PSyKE</a>
       <nav aria-label="Guide">
         <a href="#quickstart">Quickstart</a><a href="#methods">Methods</a
-        ><a href="#fairness">Fairness</a><a href="#research">Research</a>
+        ><a href="#fidelity">Fidelity</a><a href="#research">Research</a>
       </nav>
       <a href="https://github.com/psykei/psyke-python" class="pill">GitHub ↗</a>
     </header>
@@ -203,7 +203,7 @@
           </div>
           <p class="result">
             <b id="result" aria-live="polite"></b><br />The three rules split at 2.45 and 4.85 cm.
-            Other features drop out of this tree.
+            Other features drop out of this tree. <a href="#fidelity">Compare with the forest ↓</a>
           </p>
         </div>
       </div>
@@ -269,7 +269,8 @@ theory = rules.extract(train)
           <p>
             Expect three rules. On the 38 held-out flowers they agreed with 35 observed labels and
             36 forest predictions.
-            <a href="https://github.com/psykei/psyke-python/blob/master/examples/iris_rules.py"
+            <a
+              href="https://github.com/psykei/psyke-python/blob/51ddecd16bad961ca307a6c01bc147c1bb02d4a4/examples/iris_rules.py"
               >Inspect a single prediction ↗</a
             >
           </p>
@@ -319,67 +320,107 @@ theory = rules.extract(train)
           </details>
         </div>
       </section>
-      <section id="fairness">
+      <section id="fidelity">
         <div>
-          <div class="eyebrow">03 / Fairness</div>
-          <h2>Check who is covered.</h2>
+          <div class="eyebrow">03 / Fidelity</div>
+          <h2>Do the rules agree with the forest?</h2>
           <p>
-            A rule can faithfully reproduce a model’s errors. Inspect outcomes, coverage and errors
-            within groups before relying on an explanation.
+            For classification, fidelity is the fraction of covered examples where the rules
+            predict the same class as the original model. Here they agree on 36 of 38 flowers.
           </p>
         </div>
         <div>
-          <h3>Slice the Iris results by sepal width</h3>
+          <h3>Three questions about the same test set</h3>
+          <table>
+            <caption>
+              Born Again Trees on Iris
+            </caption>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>What counts?</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Fidelity</th>
+                <td>Matches the forest</td>
+                <td>36/38 · 94.7%</td>
+              </tr>
+              <tr>
+                <th>Accuracy</th>
+                <td>Matches the observed species</td>
+                <td>35/38 · 92.1%</td>
+              </tr>
+              <tr>
+                <th>Coverage</th>
+                <td>Has a rule prediction</td>
+                <td>38/38 · 100%</td>
+              </tr>
+            </tbody>
+          </table>
           <p>
-            Use the objects from the quickstart to see how often each group gets a prediction and
-            how often the rules predict Setosa.
+            PSyKE scores fidelity and accuracy only on covered rows. Here every row is covered. For
+            regression, use <code>rules.mae(test, predictor=forest)</code> with a regression forest
+            to measure disagreement in the target’s units.
+          </p>
+          <h3 class="step">Find the two disagreements</h3>
+          <p>
+            Run this after the quickstart. Compare each rule prediction with the forest’s
+            prediction on the same input.
           </p>
           <div class="block">
             <div class="bar">Python<button class="copy" aria-live="polite">Copy</button></div>
             <pre tabindex="0" aria-label="Python code"><code><span>import</span> pandas as pd
 
-pred = pd.Series(rules.predict(test.iloc[:, :-1]), index=test.index)
-<span>print</span>(pd.crosstab(test.sepal_width &gt;= 3, pred, dropna=False))</code></pre>
+x = test.iloc[:, :-1]
+result = pd.DataFrame({
+    "length": x.petal_length,
+    "observed": test.species,
+    "forest": forest.predict(x),
+    "rules": rules.predict(x),
+})
+covered = result.rules.notna()
+different = result.rules != result.forest
+<span>print</span>(result[covered &amp; different])</code></pre>
           </div>
           <table>
             <caption>
-              Test flowers by predicted species
+              Disagreements by Iris row index
             </caption>
             <thead>
               <tr>
-                <th>Width</th>
-                <th>Setosa</th>
-                <th>Versicolor</th>
-                <th>Virginica</th>
+                <th>Row</th>
+                <th>Forest</th>
+                <th>Rules</th>
+                <th>Observed</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th>&lt; 3 cm</th>
-                <td>1</td>
-                <td>8</td>
-                <td>4</td>
+                <th>134</th>
+                <td>Versicolor</td>
+                <td>Virginica</td>
+                <td>Virginica</td>
               </tr>
               <tr>
-                <th>≥ 3 cm</th>
-                <td>11</td>
-                <td>6</td>
-                <td>8</td>
+                <th>138</th>
+                <td>Virginica</td>
+                <td>Versicolor</td>
+                <td>Virginica</td>
               </tr>
             </tbody>
           </table>
           <p>
-            All 38 flowers received a prediction. The Setosa rate is 1/13 in one group and 11/25 in
-            the other, even though no rule uses sepal width. Correlated features can produce
-            different rates.
+            The rules get row 134 right and the forest gets row 138 right. Both classifiers reach
+            92.1% accuracy, yet they make different mistakes. In two other cases they agree on the
+            wrong species. Those agreements count toward fidelity.
           </p>
-          <p>
-            This is a grouping exercise with flowers. For a human application, justify the
-            grouping, check sample sizes and consider differences in true labels.
-            <a href="https://psykei.github.io/psyki-python/#fairness"
-              >Explore fairness penalties in PSyKI ↗</a
-            >
-          </p>
+          <div class="buttons">
+            <button data-length="5.6">Try row 134 · 5.6 cm ↑</button
+            ><button data-length="4.8">Try row 138 · 4.8 cm ↑</button>
+          </div>
         </div>
       </section>
       <section id="research">
@@ -394,7 +435,8 @@ pred = pd.Series(rules.predict(test.iloc[:, :-1]), index=test.index)
               >Research guide and applications</a
             ><a href="https://github.com/psykei/psyke-python/blob/master/docs/born-again.md"
               >Born Again Trees guide</a
-            ><a href="https://github.com/psykei/psyke-python/blob/master/examples/iris_rules.py"
+            ><a
+              href="https://github.com/psykei/psyke-python/blob/51ddecd16bad961ca307a6c01bc147c1bb02d4a4/examples/iris_rules.py"
               >Runnable Iris example</a
             ><a href="https://github.com/psykei/psyke-python/blob/master/CITATION.md">Cite PSyKE</a
             ><a href="https://github.com/psykei/psyke-python/graphs/contributors">Contributors</a
