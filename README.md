@@ -1,126 +1,91 @@
 # PSyKE
 
-![PSyKE Logo](.img/logo-wide.png)
+[![PyPI](https://img.shields.io/pypi/v/psyke?label=PyPI)](https://pypi.org/project/psyke/)
+[![Tests](https://github.com/psykei/psyke-python/actions/workflows/check.yml/badge.svg?branch=master)](https://github.com/psykei/psyke-python/actions/workflows/check.yml)
+[![License](https://img.shields.io/badge/license-Apache%202.0-355779)](https://github.com/psykei/psyke-python/blob/master/LICENSE)
 
-Quick links:
-* [Home Page](https://apice.unibo.it/xwiki/bin/view/PSyKE/)
-* [GitHub Repository](https://github.com/psykei/psyke-python)
-* [PyPi Repository](https://pypi.org/project/psyke/)
-* [Issues](https://github.com/psykei/psyke-python/issues)
+**Turn a trained predictor into rules you can inspect and run.** PSyKE (Platform for Symbolic Knowledge Extraction) learns a simpler model from the predictions of a classifier or regressor. It exports Prolog clauses and lets you measure how closely the rules follow the original predictor.
 
-See the [research guide](RESEARCH.md) for papers, applications and links to the implementations.
+[Documentation](https://psykei.github.io/psyke-python/) · [Iris example](https://github.com/psykei/psyke-python/blob/master/examples/iris_rules.py) · [Research guide](https://github.com/psykei/psyke-python/blob/master/RESEARCH.md) · [Cite PSyKE](https://github.com/psykei/psyke-python/blob/master/CITATION.md) · [Issues](https://github.com/psykei/psyke-python/issues)
 
-## Latest Releases
+## Install
 
-* PSyKE 1.1 adds [Born Again Trees](docs/born-again.md) for classification and regression, repeatable extraction with explicit seeds, and corrected regression scores on normalized data.
+Use **Python 3.11 or 3.12** in a virtual environment and **JDK 17** for the [tuProlog bridge](https://github.com/tuProlog/2ppy). Set `JAVA_HOME` to the JDK directory before starting Python.
 
-* PSyKE 1.0: Compatibility with Python 3.11.x
-* PSyKE 0.10: New genetic algorithms for knowledge extraction
-* PSyKE 0.9: Fairness mitigation support for knowedge extractors
-* PSyKE 0.8: New features: local explainability and counterfactual support
-* PSyKE 0.7: New SKE algorithms implemented
-
-## Intro
-
-[PSyKE](https://apice.unibo.it/xwiki/bin/view/PSyKE/) (Platform for Symbolic Knowledge Extraction)
-is intended as a library for extracting symbolic knowledge (in the form of logic rule lists) out of sub-symbolic predictors.
-
-More precisely, PSyKE offers a general purpose API for knowledge extraction, and a number of different algorithms implementing it,
-supporting both classification and regression problems.
-The extracted knowledge consists of a Prolog theory (i.e., a list of Horn clauses) in the Python API. The [Semantic Web extension](CITATION.md#semantic-web-support) is described separately.
-
-PSyKE relies on [2ppy](https://github.com/tuProlog/2ppy) (tuProlog in Python) for logic support, which in turn is based on the [2p-Kt](https://github.com/tuProlog/2p-kt) logic ecosystem.
-
-### Class diagram overview:
-
-![PSyKE class diagram](http://www.plantuml.com/plantuml/svg/PLBBRkem4DtdAqQixeLcqsN40aHfLQch2dM341gS0IpoY3oJYfJctnl7RkgcKZRdCUFZ4ozOq4YTPr65we8dWlkgQcuHmEPCfMbW6iDaEe5LXZLJr4QHof3PgxVMGoTtS5XJSNCXkwVxlhdUguzQeUYoi28u3bxNovS0RWnLM7H46mNZXaw6c4UZpq8cW4z6ftGTZoeq4WwjB6x7BbPdoZ7qFMXMXeGU2QKsv2I06HmTiIymfmHOpA1WccjcVSXe_uvPJPn0gfLiEyyTl5bcrtk7qzTNCQYaDBxhyQ6_BFFFEExJ_sLzXoFMLpdcVMrZrhVNvS83zygFmrv-1fMXL5lOezH5rH_z7qqWqonRbn-72-nwAxaz_r8KP9B_YNz3uTP0jFcmAt6xB9gT3UJSC8_Z87G2PIrLBL0UemKLQPrdNm00)
-
-<!--
-To generate/edit the class diagram browse the URL above, after replacing `svg` with `uml`
--->
-
-PSyKE is designed around the notion of _extractor_.
-More precisely, an `Extractor` is any object capable of extracting a logic `Theory` out of a trained sub-symbolic regressor or classifier.
-Accordingly, an `Extractor` is composed of 
-_(i)_ a trained predictor (i.e., black-box used as an oracle) and 
-_(ii)_ a set of feature descriptors, and it provides two methods:
-* `extract`: returns a logic theory given a dataset;
-* `predict`: predicts a value using the extracted rules (instead of the original predictor).
-
-Selected extraction algorithms include:
-
-* [Born Again Trees](docs/born-again.md) query the predictor on fresh examples at each node and export a depth-limited rule set.
-* [CART](https://doi.org/10.1201/9781315139470),
-straightforward extracts rules from both classification and regression decision trees;
-* Classification:
-  * [REAL](http://dx.doi.org/10.1016/B978-1-55860-335-6.50013-1) (Rule Extraction As Learning),
-  generates and generalizes rules strarting from dataset samples;
-  * [Trepan](http://dx.doi.org/10.1016/B978-1-55860-335-6.50013-1),
-  generates rules by inducing a decision tree and possibly exploiting m-of-n expressions;
-* Regression:
-  * [ITER](http://dx.doi.org/10.1007/11823728_26),
-  builds and iteratively expands hypercubes in the input space.
-  Each cube holds a constant value, that is the estimated output for the samples inside the cube;
-  * [GridEx](http://dx.doi.org/10.1007/978-3-030-82017-6_2),
-  extension of the ITER algorithm that produces shorter rule lists retaining higher fidelity w.r.t. the predictor.
-  * GridREx,
-  extension of GridEx where the output of each hypercube is a linear combination of the input variables and not a constant value.
-  
-Users may exploit the PEDRO algorithm, included in PSyKE, to tune the optimal values for GridEx and GridREx hyper-parameters.
-
-For clustering, see `Clustering.exact` and `Clustering.cream`. ITER and GridEx also support classification.
-
-For reproducible experiments, pass a fixed `seed` to stochastic extractors and seed the oracle separately. Use the same input order and library versions. DEAP uses global Python random state internally. GIn restores this state on exit, but concurrent runs should use separate processes.
-
-## Users
-
-### End users
-
-PSyKE is deployed as a library on Pypi. It can be installed as Python package by running:
 ```bash
-pip install psyke
+python -m pip install "psyke==1.1.0"
 ```
 
-#### Requirements
+See [pyproject.toml](https://github.com/psykei/psyke-python/blob/master/pyproject.toml) for dependency ranges.
 
-Use Python 3.11 or 3.12 with a JDK (CI uses Temurin 17). Set `JAVA_HOME` before importing PSyKE.
-See [pyproject.toml](pyproject.toml) for runtime dependencies. The optional `predictors` extra installs tools for creating neural predictors.
+## Explain a random forest
 
-Once installed, it is possible to create an extractor from a predictor 
-(e.g. Neural Network, Support Vector Machine, K-Nearest Neighbours, Random Forest, etc.)
-and from the data set used to train the predictor.
+Train a classifier on the Iris dataset bundled with scikit-learn. Then use **Born Again Trees** to ask the forest for predictions on fresh samples at each split. The last column of the data frame names the Prolog predicate. The forest supplies the labels used for extraction.
 
-> **Note:** the predictor must expose a method named `predict` to be properly used as an oracle.
+```python
+from sklearn.datasets import load_iris
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from psyke import Extractor
+from psyke.utils.logic import pretty_theory
 
-#### End users
+iris = load_iris(as_frame=True)
+data = iris.frame.copy()
+data.columns = ["sepal_length", "sepal_width", "petal_length", "petal_width", "species"]
+data["species"] = iris.target_names[iris.target]
+train, test = train_test_split(data, random_state=42, stratify=data.species)
+forest = RandomForestClassifier(random_state=42).fit(train.iloc[:, :-1], train.species)
 
-A brief example is presented in `demo.py` script in the `demo/` folder.
-Using `sklearn`'s Iris data set we train a K-Nearest Neighbours to predict the correct output class.
-Before training, we make the dataset discrete.
-After that we create two different extractors: REAL and Trepan.
-We output the extracted theory for both extractors.
-
-REAL extracted rules:
-```
-iris(PetalLength, PetalWidth, SepalLength, SepalWidth, setosa) :- PetalWidth =< 1.0.
-iris(PetalLength1, PetalWidth1, SepalLength1, SepalWidth1, versicolor) :- PetalLength1 > 4.9, SepalWidth1 in [2.9, 3.2].
-iris(PetalLength2, PetalWidth2, SepalLength2, SepalWidth2, versicolor) :- PetalWidth2 > 1.6.
-iris(PetalLength3, PetalWidth3, SepalLength3, SepalWidth3, virginica) :- SepalWidth3 =< 2.9.
-iris(PetalLength4, PetalWidth4, SepalLength4, SepalWidth4, virginica) :- SepalLength4 in [5.4, 6.3].
-iris(PetalLength5, PetalWidth5, SepalLength5, SepalWidth5, virginica) :- PetalWidth5 in [1.0, 1.6].
+rules = Extractor.born_again(forest, max_depth=3, n_samples=256, seed=42)
+theory = rules.extract(train)
+print(pretty_theory(theory))
+print(f"Accuracy {rules.accuracy(test):.1%}")
+print(f"Fidelity {rules.accuracy(test, predictor=forest):.1%}")
 ```
 
-Trepan extracted rules:
+The example produced three rules. One of them predicts `virginica` from petal length alone.
+
+```prolog
+species(Sepal_length, Sepal_width, Petal_length, Petal_width, virginica) :-
+    Petal_length > 4.85.
 ```
-iris(PetalLength6, PetalWidth6, SepalLength6, SepalWidth6, virginica) :- PetalLength6 > 3.0, PetalLength6 in [3.0, 4.9].
-iris(PetalLength7, PetalWidth7, SepalLength7, SepalWidth7, versicolor) :- PetalLength7 > 3.0.
-iris(PetalLength8, PetalWidth8, SepalLength8, SepalWidth8, setosa) :- true.
+
+Use `rules.predict(test.iloc[:, :-1])` for predictions without querying the forest again. Keep `theory` for execution in tuProlog. The display helper shortens numbers for readability.
+
+## Read the results
+
+The [offline Iris example](https://github.com/psykei/psyke-python/blob/master/examples/iris_rules.py) also checks coverage and explains one prediction with `predict_why`. Run it from a checkout.
+
+```bash
+python examples/iris_rules.py
 ```
 
+| Metric | Observed on 38 test flowers | Meaning |
+| --- | ---: | --- |
+| Accuracy | 92.1% | Rules agreed with the observed species on 35 flowers. |
+| Fidelity | 94.7% | Rules agreed with the forest on 36 flowers. |
+| Coverage | 100% | All 38 flowers matched a rule. |
 
-## Developers
+A faithful explanation can reproduce a predictor's errors. PSyKE computes accuracy and fidelity on covered rows, so report coverage with both scores. For regression, use `rules.mae(test)` and `rules.mae(test, predictor=oracle)`.
 
-From a source checkout with a virtual environment activated, run
+## Choose a method
+
+| What you want to do | Start with | What to check |
+| --- | --- | --- |
+| Extract a small decision tree | `Extractor.cart` | Set both `max_depth` and `max_leaves`. |
+| Ask the predictor about new combinations of features | [Born Again Trees](https://github.com/psykei/psyke-python/blob/master/docs/born-again.md) | Lower `smearing` if synthetic examples can break feature relationships. |
+| Explain a classifier with discretized features | `Extractor.real`, `Extractor.trepan` | Fit the discretization on training data only. |
+| Describe regions with class labels or constants | `Extractor.gridex`, `Extractor.iter` | Check uncovered inputs and the number of rules. |
+| Fit a linear equation in each region | `Extractor.gridrex` | Compare the error and size of the resulting rule set. |
+| Find interpretable clusters without a predictor | `Clustering.exact`, `Clustering.cream` | Use `fit` to build clusters and `explain` to inspect them. |
+
+The [research guide](https://github.com/psykei/psyke-python/blob/master/RESEARCH.md) covers more methods, fairness analysis and published applications. To inject rules into a neural network, see [PSyKI](https://psykei.github.io/psyki-python/).
+
+## Reproduce and contribute
+
+Seed the predictor and extractor separately. Keep the same data order and dependency versions. For concurrent genetic searches, use separate processes because DEAP uses Python's global random state during training.
+
+From a checkout, initialize the submodule containing the ONNX test predictors and run the suite.
 
 ```bash
 git submodule update --init --recursive
@@ -128,29 +93,4 @@ python -m pip install -e ".[test]"
 python -m unittest discover -s test -t .
 ```
 
-The suite uses the checked-in ONNX predictors from `test/resources`. CI never pushes changes to the submodule.
-
-### Develop PSyKE with PyCharm
-
-To participate in the development of PSyKE, we suggest the [PyCharm](https://www.jetbrains.com/pycharm/) IDE.
-
-#### Importing the project
-
-1. Clone this repository in a folder of your preference using `git_clone` appropriately
-2. Open PyCharm
-3. Select `Open`
-4. Navigate your file system and find the folder where you cloned the repository
-5. Click `Open`
-
-### Developing the project
-
-Contributions to this project are welcome. Just some rules:
-* We use [git flow](https://github.com/nvie/gitflow), so if you write new features, please do so in a separate `feature/` branch
-* We recommend forking the project, developing your code, then contributing back via pull request
-* Commit often
-* Stay in sync with the `develop` (or `master`) branch (pull frequently if the build passes)
-* Do not introduce low quality or untested code
-
-#### Issue tracking
-If you meet some problems in using or developing PSyKE, you are encouraged to signal it through the project
-["Issues" section](https://github.com/psykei/psyke-python/issues) on GitHub.
+Use a `feature/` branch and [Conventional Commits](https://www.conventionalcommits.org/). Include a reproducible example and tests with your pull request.
