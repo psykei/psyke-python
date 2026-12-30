@@ -60,7 +60,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.12'
+          python-version: '3.15'
       - run: python -m pip install build twine
       - run: python -m build
       - run: python -m twine check --strict dist/*
