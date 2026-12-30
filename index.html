@@ -11,6 +11,8 @@
     <link rel="icon" href="mark.svg?v=2" />
     <link rel="stylesheet" href="style.css?v=3" />
     <script defer src="app.js?v=2"></script>
+    <link rel="stylesheet" href="publications.css" />
+    <script defer src="publications.js"></script>
   </head>
   <body id="top" class="ke">
     <a class="skip" href="#quickstart">Skip to quickstart</a>
@@ -18,7 +20,7 @@
       <a class="brand" href="#top"><img src="logo.svg" alt="PSyKE" /></a>
       <nav aria-label="Guide">
         <a href="#quickstart">Quickstart</a><a href="#methods">Methods</a
-        ><a href="#fidelity">Fidelity</a><a href="#research">Research</a>
+        ><a href="#fidelity">Fidelity</a><a href="#publications">Papers</a>
       </nav>
       <a href="https://github.com/psykei/psyke-python" class="pill">GitHub ↗</a>
     </header>
@@ -423,9 +425,51 @@ different = result.rules != result.forest
           </div>
         </div>
       </section>
+      <section id="publications">
+        <div>
+          <div class="eyebrow">04 / Publications</div>
+          <h2>PSyKE in research.</h2>
+          <p>
+            Find studies that use or extend PSyKE, papers about the platform and works that cite
+            them. Open the evidence for each entry to see the connection.
+          </p>
+          <p>
+            A citation alone does not establish software use. Coverage depends on the indexes and
+            manual checks.
+            <a href="https://github.com/psykei/psyke-python/issues/new">Suggest a paper ↗</a>
+          </p>
+          <p>
+            <a download href="publications.json">Download JSON ↓</a> ·
+            <a
+              href="https://github.com/psykei/psyke-python/blob/4cc1b9a3fbf171ec000ef3c4e256257edbd54b7c/tools/README.md"
+              >Monthly updates ↗</a
+            >
+          </p>
+          <p><a href="#research">Research guide and resources ↓</a></p>
+        </div>
+        <div>
+          <div class="library-tools" hidden>
+            <label
+              >Search publications<input type="search" placeholder="Title, author, year or DOI"
+            /></label>
+            <label
+              >Relationship<select>
+                <option value="">All works</option>
+                <option value="use">Applications</option>
+                <option value="extension">Extensions</option>
+                <option value="core">Platform</option>
+                <option value="cite">Citations</option>
+              </select></label
+            >
+          </div>
+          <p role="status"></p>
+          <ol aria-label="Publications"></ol>
+          <button hidden>Show more papers ↓</button>
+        </div>
+      </section>
       <section id="research">
         <div>
-          <div class="eyebrow">04 / Research</div>
+          <div class="eyebrow">05 / Research</div>
           <h2>Go deeper.</h2>
           <p>Connect the code to the papers, reproduce an example or help improve the project.</p>
         </div>
