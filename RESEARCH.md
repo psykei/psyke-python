@@ -1,5 +1,7 @@
 # PSyKE research guide
 
+[Browse the searchable publication index](https://psykei.github.io/psyke-python/#publications) for PSyKE papers, extensions, documented uses and incoming citations. Each entry links to its source. Citation indexing alone cannot establish that the authors used the software. [Download the current snapshot](https://psykei.github.io/psyke-python/publications.json).
+
 These selected papers trace the design, extensions and explicit uses of PSyKE. Relevant sections of full texts or author manuscripts were consulted unless marked otherwise. See [CITATION.md](CITATION.md) for citation formats.
 
 ## What is being explained?

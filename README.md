@@ -15,7 +15,7 @@
 
 **Turn a trained predictor into rules you can inspect and run.** PSyKE (Platform for Symbolic Knowledge Extraction) learns a simpler model from the predictions of a classifier or regressor. It exports Prolog clauses and lets you measure how closely the rules follow the original predictor.
 
-[Documentation](https://psykei.github.io/psyke-python/) · [Iris example](https://github.com/psykei/psyke-python/blob/master/examples/iris_rules.py) · [Research guide](https://github.com/psykei/psyke-python/blob/master/RESEARCH.md) · [Cite PSyKE](https://github.com/psykei/psyke-python/blob/master/CITATION.md) · [Issues](https://github.com/psykei/psyke-python/issues)
+[Documentation](https://psykei.github.io/psyke-python/) · [Iris example](https://github.com/psykei/psyke-python/blob/master/examples/iris_rules.py) · [Publications](https://psykei.github.io/psyke-python/#publications) · [Research guide](https://github.com/psykei/psyke-python/blob/master/RESEARCH.md) · [Cite PSyKE](https://github.com/psykei/psyke-python/blob/master/CITATION.md) · [Issues](https://github.com/psykei/psyke-python/issues)
 
 ## Install
 
