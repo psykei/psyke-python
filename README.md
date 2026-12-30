@@ -5,9 +5,13 @@
   </picture>
 </h1>
 
+<h2 align="center">Platform for Symbolic Knowledge Extraction</h2>
+
 [![PyPI](https://img.shields.io/pypi/v/psyke?label=PyPI)](https://pypi.org/project/psyke/)
 [![Tests](https://github.com/psykei/psyke-python/actions/workflows/check.yml/badge.svg?branch=master)](https://github.com/psykei/psyke-python/actions/workflows/check.yml)
+[![Release](https://github.com/psykei/psyke-python/actions/workflows/deploy.yml/badge.svg?event=push)](https://github.com/psykei/psyke-python/actions/workflows/deploy.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-355779)](https://github.com/psykei/psyke-python/blob/master/LICENSE)
+[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://stand-with-ukraine.pp.ua)
 
 **Turn a trained predictor into rules you can inspect and run.** PSyKE (Platform for Symbolic Knowledge Extraction) learns a simpler model from the predictions of a classifier or regressor. It exports Prolog clauses and lets you measure how closely the rules follow the original predictor.
 
