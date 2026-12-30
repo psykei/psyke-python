@@ -1,0 +1,872 @@
+{
+  "project": "psyke",
+  "updated": "2026-12-30",
+  "papers": [
+    {
+      "title": "On the Design of PSyKE: A Platform for Symbolic Knowledge Extraction",
+      "year": 2021,
+      "authors": [
+        "Federico Sabbatini",
+        "Giovanni Ciatto",
+        "Roberta Calegari",
+        "Andrea Omicini"
+      ],
+      "doi": "",
+      "url": "https://ceur-ws.org/Vol-2963/paper14.pdf",
+      "relation": "core",
+      "evidence": "Section 3 introduces the extractor interface and the role of executable logic clauses in the original platform."
+    },
+    {
+      "title": "Symbolic knowledge extraction from opaque ML predictors in PSyKE: Platform design & experiments",
+      "year": 2022,
+      "authors": [
+        "Federico Sabbatini",
+        "Giovanni Ciatto",
+        "Roberta Calegari",
+        "Andrea Omicini"
+      ],
+      "doi": "10.3233/IA-210120",
+      "url": "https://journals.sagepub.com/doi/10.3233/IA-210120",
+      "relation": "core",
+      "evidence": "The journal article describes PSyKE as a common interface for extracting first-order logic clauses from opaque predictors."
+    },
+    {
+      "title": "The PSyKE Technology for Trustworthy Artificial Intelligence",
+      "year": 2023,
+      "authors": [
+        "Roberta Calegari",
+        "Federico Sabbatini"
+      ],
+      "doi": "10.1007/978-3-031-27181-6_1",
+      "url": "https://cris.unibo.it/retrieve/handle/11585/926696/961b7cdb-6314-4561-89a3-d4dd3a5a12d8/AIIA-2022-PSYKE.pdf",
+      "relation": "core",
+      "evidence": "Describes the Python platform and compares rule extraction from classifiers and regressors."
+    },
+    {
+      "title": "Semantic Web-Based Interoperability for Intelligent Agents with PSyKE",
+      "year": 2022,
+      "authors": [
+        "Federico Sabbatini",
+        "Giovanni Ciatto",
+        "Andrea Omicini"
+      ],
+      "doi": "10.1007/978-3-031-15565-9_8",
+      "url": "https://cris.unibo.it/retrieve/handle/11585/899474/c904fa52-c11c-4d93-99d9-cb6a3fd70c68/extraamas-2022-swpsyke.pdf",
+      "relation": "extension",
+      "evidence": "Sections 3–4 extend PSyKE with OWL and SWRL export and illustrate interoperability on Iris."
+    },
+    {
+      "title": "Symbolic Knowledge Extraction from Opaque Machine Learning Predictors: GridREx & PEDRO",
+      "year": 2022,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "10.24963/kr.2022/57",
+      "url": "https://proceedings.kr.org/2022/57/kr2022-0057-sabbatini-et-al.pdf",
+      "relation": "extension",
+      "evidence": "Section 5 and footnote 3 identify PSyKE's Python implementations in the GridREx and PEDRO experiments."
+    },
+    {
+      "title": "Hypercube-Based Methods for Symbolic Knowledge Extraction: Towards a Unified Model",
+      "year": 2022,
+      "authors": [
+        "Federico Sabbatini",
+        "Giovanni Ciatto",
+        "Roberta Calegari",
+        "Andrea Omicini"
+      ],
+      "doi": "",
+      "url": "https://ceur-ws.org/Vol-3261/paper4.pdf",
+      "relation": "extension",
+      "evidence": "The workshop paper reports a PSyKE implementation of a generalisation of hypercube extraction to classification."
+    },
+    {
+      "title": "Symbolic knowledge extraction from opaque predictors applied to cosmic-ray data gathered with LISA Pathfinder",
+      "year": 2022,
+      "authors": [
+        "Federico Sabbatini",
+        "Catia Grimani"
+      ],
+      "doi": "10.15406/aaoaj.2022.06.00145",
+      "url": "https://medcraveonline.com/AAOAJ/symbolic-knowledge-extraction-from-opaque-predictors-applied-to-cosmic-ray-data-gathered-with-lisa-pathfinder.html",
+      "relation": "use",
+      "evidence": "The methods section identifies the CART and GridEx implementations used to explain an ensemble regressor for cosmic-ray measurements."
+    },
+    {
+      "title": "On the Design of PSyKI: A Platform for Symbolic Knowledge Injection into Sub-Symbolic Predictors",
+      "year": 2022,
+      "authors": [
+        "Matteo Magnini",
+        "Giovanni Ciatto",
+        "Andrea Omicini"
+      ],
+      "doi": "10.1007/978-3-031-15565-9_6",
+      "url": "https://cris.unibo.it/bitstream/11585/899511/4/ski-extraamas-2022.pdf",
+      "relation": "cite",
+      "evidence": "The introduction presents PSyKE [15] as the extraction counterpart of the proposed injection framework."
+    },
+    {
+      "title": "Towards a unified model for symbolic knowledge extraction with hypercube-based methods",
+      "year": 2023,
+      "authors": [
+        "Federico Sabbatini",
+        "Giovanni Ciatto",
+        "Roberta Calegari",
+        "Andrea Omicini"
+      ],
+      "doi": "10.3233/IA-230001",
+      "url": "https://cris.unibo.it/bitstream/11585/941033/4/ia-2023-psyke.pdf",
+      "relation": "extension",
+      "evidence": "Sections 3–4 describe classification support for ITER and GridEx. The comparison explicitly identifies PSyKE as the implementation source."
+    },
+    {
+      "title": "Unlocking Insights and Trust: The Value of Explainable Clustering Algorithms for Cognitive Agents",
+      "year": 2023,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "",
+      "url": "https://ceur-ws.org/Vol-3579/paper18.pdf",
+      "relation": "extension",
+      "evidence": "Sections 2.2–3 explain how the PSyKE interface is extended to support explainable clustering with ExACT and CREAM."
+    },
+    {
+      "title": "Unveiling Opaque Predictors via Explainable Clustering: The CReEPy Algorithm",
+      "year": 2023,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "",
+      "url": "https://ceur-ws.org/Vol-3615/paper1.pdf",
+      "relation": "extension",
+      "evidence": "The experiments on page 6 identify the ExACT and CReEPy implementations in PSyKE and link to the Python repository."
+    },
+    {
+      "title": "ExACT Explainable Clustering: Unravelling the Intricacies of Cluster Formation",
+      "year": 2023,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "",
+      "url": "https://ceur-ws.org/Vol-3548/paper3.pdf",
+      "relation": "extension",
+      "evidence": "Page 9 identifies PSyKE as the implementation of ExACT used in the experiments and links to the repository."
+    },
+    {
+      "title": "Symbolic Knowledge-Extraction Evaluation Metrics: The FiRe Score",
+      "year": 2023,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "10.3233/FAIA230496",
+      "url": "https://cris.unibo.it/bitstream/11585/952617/1/FAIA-372-FAIA230496.pdf",
+      "relation": "use",
+      "evidence": "Page 6 uses PSyKE to compare rules extracted from a nine-neighbour classifier on Iris and reports the default CART leaf limit."
+    },
+    {
+      "title": "Symbolic knowledge injection meets intelligent agents: QoS metrics and experiments",
+      "year": 2023,
+      "authors": [
+        "Andrea Agiollo",
+        "Andrea Rafanelli",
+        "Matteo Magnini",
+        "Giovanni Ciatto",
+        "Andrea Omicini"
+      ],
+      "doi": "10.1007/s10458-023-09609-6",
+      "url": "https://link.springer.com/article/10.1007/s10458-023-09609-6",
+      "relation": "cite",
+      "evidence": "Reference 66 cites the PSyKE platform design article. The experimental work concerns knowledge injection."
+    },
+    {
+      "title": "Towards symbolic representation-based modeling of Temporal Knowledge Graphs",
+      "year": 2023,
+      "authors": [
+        "Siraj Munir",
+        "Stefano Ferretti"
+      ],
+      "doi": "10.1109/SMARTNETS58706.2023.10215541",
+      "url": "https://www.academia.edu/105217747/Towards_symbolic_representation_based_modeling_of_Temporal_Knowledge_Graphs",
+      "relation": "use",
+      "evidence": "The abstract and methods describe using PSyKE to extract rules automatically from smart-industry logs, alongside hand-crafted rules for temporal knowledge graphs."
+    },
+    {
+      "title": "Integrating Symbolic Knowledge and Machine Learning in Healthcare",
+      "year": 2024,
+      "authors": [
+        "Christel Sirocchi",
+        "Sara Montagna"
+      ],
+      "doi": "",
+      "url": "https://ceur-ws.org/Vol-3816/paper45.pdf",
+      "relation": "use",
+      "evidence": "Section 3.3 uses PSyKE CART to explain neural classifiers and selects the leaf budget on validation data. The study also uses PSyKI KINS."
+    },
+    {
+      "title": "Unmasking the Shadows: Leveraging Symbolic Knowledge Extraction to Discover Biases and Unfairness in Opaque Predictive Models",
+      "year": 2024,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "",
+      "url": "https://ceur-ws.org/Vol-3808/paper13.pdf",
+      "relation": "use",
+      "evidence": "Pages 3–4 identify PSyKE's Python implementations and link to the repository in a study of bias in opaque predictors."
+    },
+    {
+      "title": "Achieving Complete Coverage with Hypercube-Based Symbolic Knowledge-Extraction Techniques",
+      "year": 2024,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "10.1007/978-3-031-50396-2_10",
+      "url": "https://cris.unibo.it/bitstream/11585/962344/3/ximl-2023-vicinity.pdf",
+      "relation": "extension",
+      "evidence": "The experiments use the PSyKE Python framework to evaluate fallback predictions outside covered regions. Figure 7 illustrates the extension."
+    },
+    {
+      "title": "Untying black boxes with clustering-based symbolic knowledge extraction",
+      "year": 2024,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "10.3233/IA-240026",
+      "url": "https://cris.unibo.it/retrieve/handle/11585/995926/34b64ddb-bd48-4acf-bf36-bab726722866/final.pdf",
+      "relation": "extension",
+      "evidence": "The experimental comparison explicitly locates its implementations in PSyKE and extends the CReEPy evaluation to classification and regression."
+    },
+    {
+      "title": "Technology-Driven Financial Risk Management: Exploring the Benefits of Machine Learning for Non-Profit Organizations",
+      "year": 2024,
+      "authors": [
+        "Hao Huang"
+      ],
+      "doi": "10.3390/systems12100416",
+      "url": "https://www.mdpi.com/2079-8954/12/10/416",
+      "relation": "cite",
+      "evidence": "Reference 35 cites The PSyKE Technology for Trustworthy Artificial Intelligence."
+    },
+    {
+      "title": "Investigating the Duality of Interpretability and Explainability in Machine Learning",
+      "year": 2024,
+      "authors": [
+        "Moncef Garouani",
+        "Josiane Mothe",
+        "Ayah Barhrhouj",
+        "Julien Aligon"
+      ],
+      "doi": "10.1109/ICTAI62512.2024.00125",
+      "url": "https://arxiv.org/pdf/2503.21356",
+      "relation": "cite",
+      "evidence": "Page 4 spells the platform PySKE. Reference 9 identifies the original WOA paper. Page 5 explicitly names PSyKI for injection."
+    },
+    {
+      "title": "From large language models to small logic programs: building global explanations from disagreeing local post-hoc explainers",
+      "year": 2024,
+      "authors": [
+        "Andrea Agiollo",
+        "Luciano Cavalcante Siebert",
+        "Pradeep Kumar Murukannaiah",
+        "Andrea Omicini"
+      ],
+      "doi": "10.1007/s10458-024-09663-8",
+      "url": "https://link.springer.com/article/10.1007/s10458-024-09663-8",
+      "relation": "cite",
+      "evidence": "The authors relate their logic-program extraction objective to the two PSyKE papers cited as references 22 and 23."
+    },
+    {
+      "title": "Hierarchical Knowledge Extraction from Opaque Machine Learning Predictors",
+      "year": 2025,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "10.1007/978-3-031-80607-0_20",
+      "url": "https://aixia2024-proceedings-e1c44a.pages.scientificnet.org/toc/pdfs/154500268.pdf",
+      "relation": "use",
+      "evidence": "Section 4 compares HEx with PSyKE extractors on classification and regression, measuring predictive performance, coverage and rule count."
+    },
+    {
+      "title": "Symbolic Knowledge Quality Evaluation with WInd",
+      "year": 2025,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "",
+      "url": "https://ceur-ws.org/Vol-4028/paper9.pdf",
+      "relation": "use",
+      "evidence": "Section 4 uses PSyKE CART and GridEx to explain naive Bayes and nearest-neighbour classifiers on Wisconsin breast cancer data."
+    },
+    {
+      "title": "A Fairness-Oriented Visual Extension for the PSyKE Platform",
+      "year": 2026,
+      "authors": [
+        "Federico Sabbatini"
+      ],
+      "doi": "",
+      "url": "https://ceur-ws.org/Vol-4147/paper5.pdf",
+      "relation": "extension",
+      "evidence": "Section 3.2 presents a visual assessment of which rules apply to each group. The AEQUITAS 2025 proceedings appeared in 2026."
+    },
+    {
+      "title": "GInGER: Genetic domain partitioning for interpretable rule extraction and induction",
+      "year": 2026,
+      "authors": [
+        "Federico Sabbatini"
+      ],
+      "doi": "10.1016/j.knosys.2026.117024",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0950705126017508",
+      "relation": "extension",
+      "evidence": "The data availability statement identifies PSyKE as the implementation of GInGER. The appendix specifies which PSyKE defaults were used."
+    },
+    {
+      "title": "Individual and group fairness assessments via counterfactual explanations",
+      "year": 2026,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "10.1007/s43681-026-01411-w",
+      "url": "https://link.springer.com/article/10.1007/s43681-026-01411-w",
+      "relation": "use",
+      "evidence": "The experiments identify PSyKE GridEx as the source of surrogate rules for counterfactual fairness assessment and link the code in footnote 4."
+    },
+    {
+      "title": "Intelligent Agents from Symbolic to Neurosymbolic Systems: The Quest for Integration",
+      "year": 2026,
+      "authors": [
+        "Andrea Agiollo",
+        "Roberta Calegari",
+        "Giovanni Ciatto",
+        "Matteo Magnini",
+        "Andrea Omicini",
+        "Federico Sabbatini"
+      ],
+      "doi": "10.1007/978-3-032-22940-3_12",
+      "url": "https://cris.unibo.it/retrieve/handle/11585/1061411/2c8a3036-8c55-4d5f-896e-1294157e0eea/unpaywall-bitstream--1744119776.pdf",
+      "relation": "cite",
+      "evidence": "Page 10 surveys PSyKE's pedagogical extraction methods, scikit-learn compatibility and Semantic Web support, linking the Python repository."
+    },
+    {
+      "title": "25 Years of Declarative Agent Technologies in Italy",
+      "year": 2026,
+      "authors": [
+        "Davide Ancona",
+        "Daniela Briola",
+        "Angelo Ferrando",
+        "Maurizio Martelli",
+        "Viviana Mascardi"
+      ],
+      "doi": "10.1007/978-3-032-22940-3_11",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-032-22940-3_11",
+      "relation": "cite",
+      "evidence": "The survey discusses PSyKE [166] as a way to extract logic from opaque predictors for explainable AI."
+    },
+    {
+      "title": "Evolution of Programming Languages in Agent Systems and the Role of Computational Logic",
+      "year": 2026,
+      "authors": [
+        "Alina Vozna",
+        "Andrea Monaldini",
+        "Stefania Costantini",
+        "Giovanni De Gasperis",
+        "Pierangelo dell’Acqua",
+        "Andrea Formisano",
+        "Andrea Rafanelli"
+      ],
+      "doi": "10.1007/978-3-032-22940-3_1",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-032-22940-3_1",
+      "relation": "cite",
+      "evidence": "The chapter discusses PSyKE's original Kotlin implementation [233] and its explainable clustering extension [232]."
+    },
+    {
+      "title": "Optimizing Java applications with advanced functional programming: a comparative Analysis of Java, Scala, and Kotlin",
+      "year": 2022,
+      "authors": [
+        "Hemasundara Reddy Lanka",
+        "Nagaraju Devarakonda",
+        "Vijaya Kumar Pothireddy",
+        "Geethanjali Sanikommu"
+      ],
+      "doi": "10.52783/jier.v5i2.2466",
+      "url": "https://jier.org/index.php/journal/article/download/2466/2031#page=8",
+      "relation": "cite",
+      "evidence": "The references on p. 17 list the WOA 2021 PSyKE design paper. The year and the four author names follow the publisher and the PDF."
+    },
+    {
+      "title": "Recommendations for Bias Mitigation Methods: Applicability and Legality",
+      "year": 2023,
+      "authors": [
+        "Madeleine Waller",
+        "Odinaldo T. Rodrigues",
+        "Oana Cocarascu"
+      ],
+      "doi": "",
+      "url": "https://ceur-ws.org/Vol-3523/paper3.pdf#page=12",
+      "relation": "cite",
+      "evidence": "Reference [77] on PDF p. 12 cites the PSyKE technology chapter."
+    },
+    {
+      "title": "Bias Mitigation Methods: Applicability, Legality, and Recommendations for Development",
+      "year": 2024,
+      "authors": [
+        "Madeleine Waller",
+        "Odinaldo T. Rodrigues",
+        "Michelle Seng Ah Lee",
+        "Oana Cocarascu"
+      ],
+      "doi": "10.1613/jair.1.16759",
+      "url": "https://www.researchgate.net/publication/387499176_Bias_Mitigation_Methods_Applicability_Legality_and_Recommendations_for_Development",
+      "relation": "cite",
+      "evidence": "The bibliography includes the 2023 chapter on the PSyKE technology by Calegari and Sabbatini."
+    },
+    {
+      "title": "Evaluating Machine Learning Models against Clinical Protocols for Enhanced Interpretability and Continuity of Care",
+      "year": 2024,
+      "authors": [
+        "Christel Sirocchi",
+        "Muhammad Suffian",
+        "Federico Sabbatini",
+        "Alessandro Bogliolo",
+        "Sara Montagna"
+      ],
+      "doi": "",
+      "url": "https://ceur-ws.org/Vol-3831/paper15.pdf#page=12",
+      "relation": "use",
+      "evidence": "On PDF p. 12 the authors report extracting rules with CART from the PSyKE library to compare models against clinical protocols."
+    },
+    {
+      "title": "Symbolic Knowledge Comparison: Metrics and Methodologies for Multi-Agent Systems",
+      "year": 2024,
+      "authors": [
+        "Federico Sabbatini",
+        "Christel Sirocchi",
+        "Roberta Calegari"
+      ],
+      "doi": "",
+      "url": "https://ceur-ws.org/Vol-3735/paper_17.pdf#page=10",
+      "relation": "use",
+      "evidence": "On PDF p. 10 the authors use PSyKE’s GridEx implementation to extract three knowledge bases from a gradient boosting model."
+    },
+    {
+      "title": "Symbolic AI (LFIT) for XAI to handle biases",
+      "year": 2023,
+      "authors": [
+        "Javier Tello",
+        "Marina de la Cruz",
+        "Tony Ribeiro",
+        "Julian Fierrez",
+        "Aythami Morales",
+        "Ruben Tolosana",
+        "César Luis Alonso",
+        "Alfonso Ortega"
+      ],
+      "doi": "",
+      "url": "https://ceur-ws.org/Vol-3523/paper10.pdf#page=2",
+      "relation": "cite",
+      "evidence": "The discussion on PDF p. 2 compares PSyKE [22] with declarative approaches to knowledge extraction."
+    },
+    {
+      "title": "Fairness-Aware Knowledge Distillation via Symbolic Knowledge Extractors",
+      "year": 2026,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "",
+      "url": "https://ceur-ws.org/Vol-4254/paper23.pdf",
+      "relation": "extension",
+      "evidence": "The abstract describes fairness-aware extensions to several PSyKE extractors that exclude sensitive attributes, evaluated on Adult."
+    },
+    {
+      "title": "Clustering-Based Approaches for Symbolic Knowledge Extraction",
+      "year": 2022,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "10.48550/arxiv.2211.00234",
+      "url": "https://arxiv.org/pdf/2211.00234#page=5",
+      "relation": "cite",
+      "evidence": "On PDF p. 5 the authors discuss planned additions to PSyKE for clustering-based knowledge extraction."
+    },
+    {
+      "title": "Evaluation Metrics for Symbolic Knowledge Extracted from Machine Learning Black Boxes: A Discussion Paper",
+      "year": 2022,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "10.48550/arxiv.2211.00238",
+      "url": "https://arxiv.org/pdf/2211.00238",
+      "relation": "cite",
+      "evidence": "The introduction lists PSyKE as an extraction platform and cites three papers on its design and interoperability."
+    },
+    {
+      "title": "Enhancing interpretability of rule-based classifiers through feature graphs",
+      "year": 2025,
+      "authors": [
+        "Christel Sirocchi",
+        "Damiano Verda"
+      ],
+      "doi": "10.48550/arxiv.2506.13903",
+      "url": "https://arxiv.org/pdf/2506.13903#page=16",
+      "relation": "cite",
+      "evidence": "Reference [24] on PDF p. 16 cites the WOA 2021 PSyKE design paper."
+    },
+    {
+      "title": "A Network Analysis-Driven Framework for Factual Explainability of Knowledge Graphs",
+      "year": 2024,
+      "authors": [
+        "Siraj Munir",
+        "Rauf Ahmed Shams Malick",
+        "Stefano Ferretti"
+      ],
+      "doi": "10.1109/access.2024.3367971",
+      "url": "https://www.academia.edu/125298561/A_Network_Analysis_Driven_Framework_for_Factual_Explainability_of_Knowledge_Graphs",
+      "relation": "cite",
+      "evidence": "Reference [48] lists the WOA 2021 PSyKE design paper."
+    },
+    {
+      "title": "Explainable Clustering with CREAM",
+      "year": 2023,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "10.24963/kr.2023/58",
+      "url": "https://proceedings.kr.org/2023/58/kr2023-0058-sabbatini-et-al.pdf",
+      "relation": "extension",
+      "evidence": "On PDF p. 7 the authors identify PSyKE as the framework that includes the CREAM implementation used in the experiments. Footnote 4 links to the repository."
+    },
+    {
+      "title": "An A-Star Algorithm for Argumentative Rule Extraction",
+      "year": 2025,
+      "authors": [
+        "Benoît Alcaraz",
+        "Adam Kaliski",
+        "Christopher Leturc"
+      ],
+      "doi": "10.5220/0013110400003890",
+      "url": "https://www.scitepress.org/Papers/2025/131104/131104.pdf",
+      "relation": "cite",
+      "evidence": "On PDF p. 3 the authors discuss PSyKE in relation to their approach to argumentative rule extraction."
+    },
+    {
+      "title": "Bridging machine learning and diagnostics of the ESA LISA space mission with equation discovery via explainable artificial intelligence",
+      "year": 2024,
+      "authors": [
+        "Federico Sabbatini",
+        "Catia Grimani",
+        "Roberta Calegari"
+      ],
+      "doi": "10.1016/j.asr.2024.04.041",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0273117724003880",
+      "relation": "use",
+      "evidence": "Section 3.3 reports using the PSyKE Python implementations of CART and CREAM to explain a k-nearest neighbors predictor."
+    },
+    {
+      "title": "Symbolic knowledge extraction for explainable nutritional recommenders",
+      "year": 2023,
+      "authors": [
+        "Matteo Magnini",
+        "Giovanni Ciatto",
+        "Furkan Cantürk",
+        "Reyhan Aydoğan",
+        "Andrea Omicini"
+      ],
+      "doi": "10.1016/j.cmpb.2023.107536",
+      "url": "https://cris.unibo.it/retrieve/handle/11585/923772/e15b7027-ecd5-4ecd-af26-7454de3c9d0c/1-s2.0-S0169260723002018-main.pdf",
+      "relation": "cite",
+      "evidence": "On PDF p. 3 the authors introduce symbolic knowledge extraction with reference [9], the 2022 PSyKE article."
+    },
+    {
+      "title": "Bibliometric Analysis of Symbolic Knowledge Extraction and Explainable Artificial Intelligence in Hybrid Neuro-Symbolic Systems: Trends, Themes, and Trajectories (1991–2026)",
+      "year": 2026,
+      "authors": [
+        "Muhammad Farooq Tariq Butt"
+      ],
+      "doi": "10.63056/academia.5.3(c).2026.1856",
+      "url": "https://academia.edu.pk/index.php/Journals/article/download/1856/2784/7690",
+      "relation": "cite",
+      "evidence": "The bibliometric discussion on PDF pp. 9–12 identifies PSyKE as a framework for symbolic knowledge extraction."
+    },
+    {
+      "title": "Elicitation and Documentation of Explainability Requirements in a Medical Information Systems Context",
+      "year": 2025,
+      "authors": [
+        "Christian Kücherer",
+        "Linda Gerasch",
+        "Denise Junger",
+        "Oliver Burgert"
+      ],
+      "doi": "10.5220/0013470600003929",
+      "url": "https://www.scitepress.org/Papers/2025/134706/134706.pdf",
+      "relation": "cite",
+      "evidence": "The references on PDF p. 11 include the PSyKE technology chapter by Calegari and Sabbatini."
+    },
+    {
+      "title": "Open interoperability model for Society 5.0's infrastructure and services",
+      "year": 2023,
+      "authors": [
+        "Roman Gumzej",
+        "Bojan Rosi"
+      ],
+      "doi": "10.3934/mbe.2023762",
+      "url": "https://www.aimspress.com/aimspress-data/mbe/2023/9/PDF/mbe-20-09-762.pdf",
+      "relation": "cite",
+      "evidence": "Reference [4] on PDF p. 18 cites the PSyKE semantic web interoperability paper."
+    },
+    {
+      "title": "Semantic Support Points for on the Fly Knowledge Encoding in Heterogenous Systems",
+      "year": 2024,
+      "authors": [
+        "Daniel Spieldenner",
+        "André Antakli",
+        "Torsten Spieldenner",
+        "Harkiran Sahota"
+      ],
+      "doi": "10.5220/0012919000003838",
+      "url": "https://www.scitepress.org/Papers/2024/129190/129190.pdf",
+      "relation": "cite",
+      "evidence": "The bibliography on PDF p. 12 cites the PSyKE semantic web interoperability paper."
+    },
+    {
+      "title": "AJAN: An Engineering Framework for Semantic Web-Enabled Agents and Multi-Agent Systems",
+      "year": 2023,
+      "authors": [
+        "André Antakli",
+        "Akbar Kazimov",
+        "Daniel Spieldenner",
+        "Gloria Elena Jaramillo Rojas",
+        "Ingo Zinnikus",
+        "Matthias Klusch"
+      ],
+      "doi": "10.1007/978-3-031-37616-0_2",
+      "url": "https://www.dfki.de/~makl01/i2s/PAAMS_2023___AJAN__An_Engineering_Framework_for_Semantic_Web_Enabled_Agents_and_Multi_Agent_Systems.pdf",
+      "relation": "cite",
+      "evidence": "Reference [13] on PDF p. 12 cites the PSyKE semantic web interoperability paper."
+    },
+    {
+      "title": "From MLPs to Logic: An End-to-End Neuro-Symbolic Compilation Pipeline for Explainable Clinical Classification",
+      "year": 2026,
+      "authors": [
+        "Mashael Alsowail",
+        "Hsi-Ming Ho",
+        "Ian Mackie"
+      ],
+      "doi": "",
+      "url": "https://ceur-ws.org/Vol-4276/paper4.pdf#page=3",
+      "relation": "use",
+      "evidence": "On PDF pp. 3–4 the authors use PSyKE’s CART surrogate to extract rules from a clinical MLP and normalize them for logic programming."
+    },
+    {
+      "title": "On the evaluation of the symbolic knowledge extracted from black boxes",
+      "year": 2024,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "10.1007/s43681-023-00406-1",
+      "url": "https://link.springer.com/content/pdf/10.1007/s43681-023-00406-1.pdf",
+      "relation": "cite",
+      "evidence": "The introduction cites PSyKE [4, 24, 26, 29] as a dedicated framework supporting symbolic knowledge extraction."
+    },
+    {
+      "title": "Space weather predictions for LISA during solar cycle 26",
+      "year": 2025,
+      "authors": [
+        "Catia Grimani",
+        "Michele Fabi",
+        "Federico Sabbatini",
+        "Mattia Villani"
+      ],
+      "doi": "10.1088/1361-6382/adcb13",
+      "url": "https://api.crossref.org/works/10.1088/1361-6382/adcb13",
+      "relation": "cite",
+      "evidence": "The publisher’s Crossref bibliography lists the PSyKE design, platform, interoperability and trustworthy AI papers."
+    },
+    {
+      "title": "Special Issue for the 22nd Workshop “From Objects to Agents” (WOA 2021)",
+      "year": 2022,
+      "authors": [
+        "Roberta Calegari",
+        "Giovanni Ciatto",
+        "Andrea Omicini",
+        "Giuseppe Vizzari"
+      ],
+      "doi": "10.3233/ia-220141",
+      "url": "https://api.crossref.org/works/10.3233/ia-220141",
+      "relation": "cite",
+      "evidence": "The publisher’s Crossref record lists the WOA 2021 PSyKE design paper under reference key IA-220141_ref7."
+    },
+    {
+      "title": "ICE: An Evaluation Metric to Assess Symbolic Knowledge Quality",
+      "year": 2025,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "10.1007/978-3-031-80607-0_19",
+      "url": "https://aixia2024-proceedings-e1c44a.pages.scientificnet.org/toc/pdfs/154500252.pdf",
+      "relation": "use",
+      "evidence": "The experiments use extraction techniques from the PSyKE Python library to evaluate the ICE score. Footnote 3 links to the repository."
+    },
+    {
+      "title": "A General-Purpose Protocol for Multi-agent Based Explanations",
+      "year": 2023,
+      "authors": [
+        "Giovanni Ciatto",
+        "Matteo Magnini",
+        "Berk Buzcu",
+        "Reyhan Aydoğan",
+        "Andrea Omicini"
+      ],
+      "doi": "10.1007/978-3-031-40878-6_3",
+      "url": "https://repository.tudelft.nl/file/File_48c0d0a1-99a3-485a-a770-de3464532b17",
+      "relation": "cite",
+      "evidence": "Reference [19] on PDF p. 23 cites the PSyKE platform design and experiments article."
+    },
+    {
+      "title": "Bottom-Up and Top-Down Workflows for Hypercube- And Clustering-Based Knowledge Extractors",
+      "year": 2023,
+      "authors": [
+        "Federico Sabbatini",
+        "Roberta Calegari"
+      ],
+      "doi": "10.1007/978-3-031-40878-6_7",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-031-40878-6_7",
+      "relation": "cite",
+      "evidence": "Footnote 2 links to the PSyKE Python repository. Reference [31] cites the platform design and experiments article."
+    },
+    {
+      "title": "Reasoning With and About Bias",
+      "year": 2024,
+      "authors": [
+        "Chiara Manganini",
+        "Giuseppe Primiero"
+      ],
+      "doi": "10.1007/978-3-031-77892-6_7",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-031-77892-6_7",
+      "relation": "cite",
+      "evidence": "The bibliography cites the PSyKE technology chapter by Calegari and Sabbatini."
+    },
+    {
+      "title": "Advancing Trustworthy Knowledge Engineering through User-Centered AI-based Systems: A Systematic Review",
+      "year": 2023,
+      "authors": [
+        "Alexander Rossner",
+        "Ralf Dörner",
+        "Sven Pagel"
+      ],
+      "doi": "10.1109/aike59827.2023.00018",
+      "url": "https://api.crossref.org/works/10.1109/aike59827.2023.00018",
+      "relation": "cite",
+      "evidence": "The publisher’s Crossref record links reference [12] to the DOI of the PSyKE technology chapter."
+    },
+    {
+      "title": "Semantic Support in Standardized Environments",
+      "year": 2025,
+      "authors": [
+        "Daniel Spieldenner",
+        "André Antakli",
+        "Torsten Spieldenner",
+        "Harkiran Sahota"
+      ],
+      "doi": "10.1007/978-3-032-06878-1_10",
+      "url": "https://api.crossref.org/works/10.1007/978-3-032-06878-1_10",
+      "relation": "cite",
+      "evidence": "Reference [52] in the publisher’s Crossref bibliography cites the PSyKE semantic web interoperability paper."
+    },
+    {
+      "title": "Providing Justifications for Decisions of Black-Box Models: An Application in Machine Ethics",
+      "year": 2026,
+      "authors": [
+        "Benoît Alcaraz",
+        "Adam Kaliski",
+        "Christopher Leturc"
+      ],
+      "doi": "10.1007/978-3-032-25029-2_28",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-032-25029-2_28",
+      "relation": "cite",
+      "evidence": "Reference [38] lists the WOA 2021 PSyKE design paper."
+    },
+    {
+      "title": "Explanation of Deep Learning Models via Logic Rules Enhanced by Embeddings Analysis, and Probabilistic Models",
+      "year": 2024,
+      "authors": [
+        "Victor Contreras",
+        "Michael Schumacher",
+        "Davide Calvaresi"
+      ],
+      "doi": "10.1007/978-3-031-70074-3_9",
+      "url": "https://arodes.hes-so.ch/nanna/record/15848/files/Calvaresi_2024_Explanation_deep_learning.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0",
+      "relation": "cite",
+      "evidence": "The authors list PSyKE [62] among pedagogical rule extraction methods alongside TREPAN and RxREN."
+    },
+    {
+      "title": "action-rules: GPU-accelerated Python package for counterfactual explanations and recommendations",
+      "year": 2025,
+      "authors": [
+        "Lukáš Sýkora",
+        "Tomáš Kliegr"
+      ],
+      "doi": "10.1016/j.softx.2024.102000",
+      "url": "https://api.crossref.org/works/10.1016/j.softx.2024.102000",
+      "relation": "cite",
+      "evidence": "The publisher’s Crossref entry for reference b20 lists the WOA 2021 PSyKE design paper."
+    },
+    {
+      "title": "Explanation Generation via Decompositional Rules Extraction for Head and Neck Cancer Classification",
+      "year": 2023,
+      "authors": [
+        "Victor Contreras",
+        "Andrea Bagante",
+        "Niccolò Marini",
+        "Michael Schumacher",
+        "Vincent Andrearczyk",
+        "Davide Calvaresi"
+      ],
+      "doi": "10.1007/978-3-031-40878-6_11",
+      "url": "https://api.crossref.org/works/10.1007/978-3-031-40878-6_11",
+      "relation": "cite",
+      "evidence": "Reference [47] in the publisher’s Crossref bibliography lists the WOA 2021 PSyKE design paper."
+    }
+  ],
+  "excluded": [
+    {
+      "title": "What if Pinocchio Were a Reinforcement Learning Agent: A Normative End-to-End Pipeline",
+      "doi": "10.48550/arxiv.2603.16651",
+      "reason": "Thesis, outside the article index."
+    },
+    {
+      "title": "AI safety landscape for large language models: taxonomy, state-of-the-art, and future directions",
+      "doi": "10.1007/s10462-026-11590-x",
+      "reason": "No matching reference found in the publisher bibliography deposited with Crossref."
+    },
+    {
+      "title": "Toward Holistic and Trustworthy AI",
+      "doi": "10.2139/ssrn.7546420",
+      "reason": "Pending review. Only an OpenAlex match is available and the reference could not be verified."
+    },
+    {
+      "title": "Responsible AI and Explainable Trustworthy Machine Learning",
+      "doi": "10.2139/ssrn.7731438",
+      "reason": "Pending review. Only an OpenAlex match is available and the reference could not be verified."
+    },
+    {
+      "title": "Indexing and Retrieval in a Heterogeneous Formal Library",
+      "doi": "10.1007/978-3-032-07021-0_15",
+      "reason": "No matching reference found in the publisher bibliography deposited with Crossref."
+    }
+  ]
+}
