@@ -1,0 +1,50 @@
+name: Refresh publication index
+on:
+  schedule:
+    - cron: '37 5 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: refresh-publications
+
+jobs:
+  citations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: crawler
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: site
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python crawler/tools/publications.py psyke site/publications.json
+      - name: Propose additions to the saved index
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git diff --quiet -- publications.json && exit 0
+          existing=$(gh pr list --base gh-pages --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("docs/publications-"))] | length')
+          if [ "$existing" -gt 0 ]; then
+            echo "A publication update is already under review."
+            exit 0
+          fi
+          branch="docs/publications-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git switch -c "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add publications.json
+          git commit -m "docs: add newly indexed citations"
+          git push origin "$branch"
+          gh pr create --head "$branch" --base gh-pages --title "docs: add newly indexed citations" \
+            --body "Review the new citation links and check for alternate titles before merging. Only papers with explicit evidence should be marked as software use."
