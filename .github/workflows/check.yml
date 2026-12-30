@@ -5,6 +5,11 @@ on:
   pull_request:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      macos_only:
+        description: Run the independent Apple Silicon checks without building distributions
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -14,7 +19,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # deploy.yml calls this workflow for a tag and still tests all platforms.
+        os: >-
+          ${{ fromJSON(
+            inputs.macos_only && '["macos-latest"]' ||
+            github.ref_type == 'tag' && '["ubuntu-latest", "windows-latest", "macos-latest"]' ||
+            '["ubuntu-latest", "windows-latest"]'
+          ) }}
         python-version: ['3.11', '3.12']
     runs-on: ${{ matrix.os }}
     name: Run tests on Python ${{ matrix.python-version }}, on ${{ matrix.os }}
@@ -41,6 +52,7 @@ jobs:
       - run: python -m unittest discover -s test -t .
 
   package:
+    if: ${{ !inputs.macos_only }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
