@@ -45,6 +45,24 @@ class PublicationTests(unittest.TestCase):
             self.assertFalse(pubs.update("psyki", self.path, fetch))
             self.assertEqual(self.before, self.path.read_text(encoding="utf-8"))
 
+    def test_reviewed_exclusions_are_not_proposed_again(self):
+        old = json.loads(self.before)
+        old["excluded"] = [
+            dict(title="Other Work!", doi="10.1234/BCD", reason="Wrong reference")
+        ]
+        self.path.write_text(json.dumps(old), encoding="utf-8")
+
+        def fetch(project, catalog):
+            self.assertFalse(catalog.add(self.new))
+            self.assertFalse(catalog.add(dict(self.new, title="other work", doi="")))
+            self.assertTrue(catalog.add(dict(self.new, title="New title", doi="")))
+            return 1
+
+        self.assertTrue(pubs.update("psyki", self.path, fetch))
+        updated = json.loads(self.path.read_text(encoding="utf-8"))
+        self.assertEqual(updated["excluded"], old["excluded"])
+        self.assertEqual(len(updated["papers"]), 2)
+
     def test_atomic_union_keeps_manual_use_and_older_entries(self):
         def fetch(project, catalog):
             catalog.add(dict(self.row, relation="cite"))

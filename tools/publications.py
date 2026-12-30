@@ -200,8 +200,15 @@ def validate(record):
 
 
 class Catalog:
-    def __init__(self, papers):
+    def __init__(self, papers, excluded=()):
         self.items, self.dois, self.titles = [], set(), set()
+        for entry in excluded:
+            if not entry["reason"].strip() or not key(entry["title"]):
+                raise ValueError("An exclusion needs a title and a reason")
+            self.titles.add(key(entry["title"]))
+            doi = doi_value(entry.get("doi"))
+            if doi:
+                self.dois.add(doi)
         for row in papers:
             if not self.add(row):
                 raise ValueError("Duplicate record in snapshot: " + row["title"])
@@ -261,7 +268,7 @@ def update(project, path, fetch=crawl):
     original = json.loads(path.read_text(encoding="utf-8"))
     if original["project"] != project:
         raise ValueError("Project and snapshot do not match")
-    catalog = Catalog(original["papers"])
+    catalog = Catalog(original["papers"], original.get("excluded", []))
     before = len(catalog.items)
     complete = fetch(project, catalog)
     if not complete or len(catalog.items) <= before:
