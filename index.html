@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Extract readable rules from a classifier or regressor. Move the slider to try three rules learned from a random forest on the Iris dataset."
+      content="Extract readable rules from a classifier or regressor. Adjust four Iris measurements to see how seven rules predict the species of a flower."
     />
     <title>PSyKE · Symbolic knowledge extraction in Python</title>
     <link rel="icon" href="mark.svg?v=2" />
-    <link rel="stylesheet" href="style.css?v=3" />
-    <script defer src="app.js?v=2"></script>
+    <link rel="stylesheet" href="style.css?v=4" />
+    <script defer src="app.js?v=3"></script>
     <link rel="stylesheet" href="publications.css" />
     <script defer src="publications.js"></script>
   </head>
@@ -30,182 +30,83 @@
           <div class="eyebrow">Symbolic knowledge extraction</div>
           <h1>Turn predictions <span>into rules.</span></h1>
           <p class="lead">
-            Extract readable rules from a classifier or regressor. Move the slider to try three
-            rules learned from a random forest on the Iris dataset.
+            Extract readable rules from a classifier or regressor. Adjust four Iris measurements
+            to try seven rules learned from a random forest. Each rule checks only the
+            measurements it lists.
           </p>
           <div class="buttons">
             <a class="pill primary" href="#quickstart">Get started ↓</a
             ><a class="pill" href="#methods">Browse methods</a>
           </div>
         </div>
-        <div class="demo" id="demo">
+        <div class="demo" id="demo" role="group" aria-labelledby="demo-title">
           <div class="demo-top">
-            <strong>Live demo · Iris rules</strong><button id="reset">↺ Reset</button>
+            <strong id="demo-title">Live demo · Iris rules</strong>
+            <button type="button" id="reset">↺ Reset</button>
           </div>
-          <div class="stage">
-            <svg viewBox="0 0 540 264" aria-hidden="true">
-              <text x="270" y="33">Petal length</text>
-              <path id="Setosa-path" class="edge" d="M270 48 Q270 66 95 75 V163" />
-              <g class="node" id="Setosa" transform="translate(95 211)">
-                <rect x="-77.0" y="-33" width="154" height="66" rx="18" />
-                <g transform="translate(0 -61)">
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(0)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#ffbb7a"
-                  />
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(60)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#ffbb7a"
-                  />
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(120)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#ffbb7a"
-                  />
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(180)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#ffbb7a"
-                  />
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(240)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#ffbb7a"
-                  />
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(300)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#ffbb7a"
-                  />
-                  <circle r="8" fill="#ffdb75" stroke="#291d43" stroke-width="2" />
+          <div class="stage" role="status" aria-atomic="true">
+            <div class="prediction">
+              <svg viewBox="-45 -45 90 90" aria-hidden="true" focusable="false">
+                <g stroke="#291d43" stroke-width="2" fill="var(--bloom)">
+                  <path id="petal" d="M0 0 Q-27 -30 0 -41 Q27 -30 0 0Z" />
+                  <use href="#petal" transform="rotate(60)" />
+                  <use href="#petal" transform="rotate(120)" />
+                  <use href="#petal" transform="rotate(180)" />
+                  <use href="#petal" transform="rotate(240)" />
+                  <use href="#petal" transform="rotate(300)" />
+                  <circle r="10" fill="#ffdb75" />
                 </g>
-                <text x="24" y="6">Setosa</text>
-              </g>
-              <path id="Versicolor-path" class="edge" d="M270 48 Q270 66 270 75 V163" />
-              <g class="node" id="Versicolor" transform="translate(270 211)">
-                <rect x="-77.0" y="-33" width="154" height="66" rx="18" />
-                <g transform="translate(0 -61)">
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(10)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#b8a0fc"
-                  />
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(70)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#b8a0fc"
-                  />
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(130)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#b8a0fc"
-                  />
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(190)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#b8a0fc"
-                  />
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(250)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#b8a0fc"
-                  />
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(310)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#b8a0fc"
-                  />
-                  <circle r="8" fill="#ffdb75" stroke="#291d43" stroke-width="2" />
-                </g>
-                <text x="24" y="6">Versicolor</text>
-              </g>
-              <path id="Virginica-path" class="edge" d="M270 48 Q270 66 445 75 V163" />
-              <g class="node" id="Virginica" transform="translate(445 211)">
-                <rect x="-77.0" y="-33" width="154" height="66" rx="18" />
-                <g transform="translate(0 -61)">
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(20)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#77e4c4"
-                  />
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(80)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#77e4c4"
-                  />
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(140)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#77e4c4"
-                  />
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(200)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#77e4c4"
-                  />
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(260)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#77e4c4"
-                  />
-                  <path
-                    d="M0 0 Q-21 -23 0 -31 Q21 -23 0 0"
-                    transform="rotate(320)"
-                    stroke="#291d43"
-                    stroke-width="1.7"
-                    fill="#77e4c4"
-                  />
-                  <circle r="8" fill="#ffdb75" stroke="#291d43" stroke-width="2" />
-                </g>
-                <text x="24" y="6">Virginica</text>
-              </g>
-            </svg>
+              </svg>
+              <div>
+                <span id="rule-number"></span>
+                <strong id="result"></strong>
+              </div>
+            </div>
+            <ul id="path" aria-label="Conditions in centimetres"></ul>
           </div>
           <div class="controls">
-            <label for="length"
-              >Petal length<output id="length-value" for="length"></output
-              ><input type="range" min="1" max="6.9" step="0.05" value="4.2" id="length"
-            /></label>
+            <div>
+              <label for="sepal_length">Sepal length</label>
+              <span id="sepal_length-value" aria-hidden="true"></span>
+              <input
+                type="range"
+                min="4.3"
+                max="7.9"
+                step="0.05"
+                value="6.3"
+                id="sepal_length"
+              />
+            </div>
+            <div>
+              <label for="sepal_width">Sepal width</label>
+              <span id="sepal_width-value" aria-hidden="true"></span>
+              <input type="range" min="2" max="4.4" step="0.05" value="2.7" id="sepal_width" />
+            </div>
+            <div>
+              <label for="petal_length">Petal length</label>
+              <span id="petal_length-value" aria-hidden="true"></span>
+              <input type="range" min="1" max="6.9" step="0.05" value="4.9" id="petal_length" />
+            </div>
+            <div>
+              <label for="petal_width">Petal width</label>
+              <span id="petal_width-value" aria-hidden="true"></span>
+              <input
+                type="range"
+                min="0.1"
+                max="2.5"
+                step="0.05"
+                value="1.8"
+                id="petal_width"
+              />
+            </div>
+          </div>
+          <div class="presets" role="group" aria-labelledby="presets-label">
+            <span id="presets-label">Try a rule</span>
+            <div id="examples"></div>
           </div>
           <p class="result">
-            <b id="result" aria-live="polite"></b><br />The three rules split at 2.45 and 4.85 cm.
-            Other features drop out of this tree. <a href="#fidelity">Compare with the forest ↓</a>
+            Each number loads a real Iris flower.
+            <a href="#fidelity">Compare with the forest ↓</a>
           </p>
         </div>
       </div>
@@ -217,12 +118,17 @@
             Use the Iris dataset bundled with scikit-learn. The forest labels new examples, then
             Born Again Trees fits a small tree and exports it as Prolog.
           </p>
+          <p>
+            Try rule 5 in the <a href="#demo">demo</a>. Increase sepal length past 6.15 cm to
+            see the prediction change from Versicolor to Virginica.
+          </p>
         </div>
         <div>
           <h3>1. Prepare your environment</h3>
           <p>
-            Use Python 3.11 or 3.12. Install JDK 17 for tuProlog and set <code>JAVA_HOME</code> to
-            the JDK directory. Already in a virtual environment? Run just the last line.
+            Use Python 3.11 or 3.12. Install JDK 17 for tuProlog and set
+            <code>JAVA_HOME</code> to the JDK directory. Already in a virtual environment? Run
+            just the last line.
           </p>
           <div class="block">
             <div class="bar">
@@ -257,24 +163,21 @@ python -m pip install &quot;psyke==1.1.0&quot;</code></pre>
 
 iris = load_iris(as_frame=True)
 data = iris.frame.copy()
-data.columns = [&quot;sepal_length&quot;, &quot;sepal_width&quot;, &quot;petal_length&quot;, &quot;petal_width&quot;, &quot;species&quot;]
-data[&quot;species&quot;] = iris.target_names[iris.target]
+data.columns = ["sepal_length", "sepal_width", "petal_length", "petal_width", "species"]
+data["species"] = iris.target_names[iris.target]
 train, test = train_test_split(data, random_state=42, stratify=data.species)
 forest = RandomForestClassifier(random_state=42).fit(train.iloc[:, :-1], train.species)
 
-rules = Extractor.born_again(forest, max_depth=3, n_samples=256, seed=42)
+rules = Extractor.born_again(forest, max_depth=4, n_samples=256, smearing=0.05, seed=41)
 theory = rules.extract(train)
 <span>print</span>(pretty_theory(theory))
-<span>print</span>(f&quot;Accuracy {rules.accuracy(test):.1%}&quot;)
-<span>print</span>(f&quot;Fidelity {rules.accuracy(test, predictor=forest):.1%}&quot;)</code></pre>
+<span>print</span>(f"Accuracy {rules.accuracy(test):.1%}")
+<span>print</span>(f"Fidelity {rules.accuracy(test, predictor=forest):.1%}")</code></pre>
           </div>
           <p>
-            Expect three rules. On the 38 held-out flowers they agreed with 35 observed labels and
-            36 forest predictions.
-            <a
-              href="https://github.com/psykei/psyke-python/blob/51ddecd16bad961ca307a6c01bc147c1bb02d4a4/examples/iris_rules.py"
-              >Inspect a single prediction ↗</a
-            >
+            Expect seven rules. On the 38 held-out flowers they agreed with 33 observed labels
+            and 36 forest predictions.
+            <a href="iris_rules.py" download>Download the demo script ↓</a>
           </p>
         </div>
       </section>
@@ -282,7 +185,9 @@ theory = rules.extract(train)
         <div>
           <div class="eyebrow">02 / Methods</div>
           <h2>Choose a method.</h2>
-          <p>Pick the task closest to yours. Expand an item to see which method to try first.</p>
+          <p>
+            Pick the task closest to yours. Expand an item to see which method to try first.
+          </p>
         </div>
         <div>
           <details>
@@ -309,15 +214,16 @@ theory = rules.extract(train)
           <details>
             <summary>Describe regions of feature space</summary>
             <p>
-              GridEx and ITER assign labels or constants to regions. GridREx fits a linear equation
-              per region for regression. Measure how many inputs fall outside those regions.
+              GridEx and ITER assign labels or constants to regions. GridREx fits a linear
+              equation per region for regression. Measure how many inputs fall outside those
+              regions.
             </p>
           </details>
           <details>
             <summary>Explore data without a predictor</summary>
             <p>
-              ExACT and CREAM find interpretable clusters. Use fit to learn them and explain to see
-              their conditions.
+              ExACT and CREAM find interpretable clusters. Use fit to learn them and explain to
+              see their conditions.
             </p>
           </details>
         </div>
@@ -353,7 +259,7 @@ theory = rules.extract(train)
               <tr>
                 <th>Accuracy</th>
                 <td>Matches the observed species</td>
-                <td>35/38 · 92.1%</td>
+                <td>33/38 · 86.8%</td>
               </tr>
               <tr>
                 <th>Coverage</th>
@@ -363,9 +269,9 @@ theory = rules.extract(train)
             </tbody>
           </table>
           <p>
-            PSyKE scores fidelity and accuracy only on covered rows. Here every row is covered. For
-            regression, use <code>rules.mae(test, predictor=forest)</code> with a regression forest
-            to measure disagreement in the target’s units.
+            PSyKE scores fidelity and accuracy only on covered rows. Here every row is covered.
+            For regression, use <code>rules.mae(test, predictor=forest)</code> with a regression
+            forest to measure disagreement in the target’s units.
           </p>
           <h3 class="step">Find the two disagreements</h3>
           <p>
@@ -378,7 +284,6 @@ theory = rules.extract(train)
 
 x = test.iloc[:, :-1]
 result = pd.DataFrame({
-    "length": x.petal_length,
     "observed": test.species,
     "forest": forest.predict(x),
     "rules": rules.predict(x),
@@ -401,9 +306,9 @@ different = result.rules != result.forest
             </thead>
             <tbody>
               <tr>
-                <th>134</th>
-                <td>Versicolor</td>
+                <th>127</th>
                 <td>Virginica</td>
+                <td>Versicolor</td>
                 <td>Virginica</td>
               </tr>
               <tr>
@@ -415,13 +320,13 @@ different = result.rules != result.forest
             </tbody>
           </table>
           <p>
-            The rules get row 134 right and the forest gets row 138 right. Both classifiers reach
-            92.1% accuracy, yet they make different mistakes. In two other cases they agree on the
-            wrong species. Those agreements count toward fidelity.
+            Both flowers have a sepal width of 3 cm and follow rule 4. Try either row and lower
+            the sepal width to 2.85 cm to switch to rule 3. On three other flowers the forest
+            and the rules agree on the wrong species. Those agreements count toward fidelity.
           </p>
           <div class="buttons">
-            <button data-length="5.6">Try row 134 · 5.6 cm ↑</button
-            ><button data-length="4.8">Try row 138 · 4.8 cm ↑</button>
+            <button data-row="127">Try row 127 ↑</button>
+            <button data-row="138">Try row 138 ↑</button>
           </div>
         </div>
       </section>
@@ -434,8 +339,8 @@ different = result.rules != result.forest
             them. Open the evidence for each entry to see the connection.
           </p>
           <p>
-            A citation alone does not establish software use. Coverage depends on the indexes and
-            manual checks.
+            A citation alone does not establish software use. Coverage depends on the indexes
+            and manual checks.
             <a href="https://github.com/psykei/psyke-python/issues/new">Suggest a paper ↗</a>
           </p>
           <p>
@@ -471,7 +376,9 @@ different = result.rules != result.forest
         <div>
           <div class="eyebrow">05 / Research</div>
           <h2>Go deeper.</h2>
-          <p>Connect the code to the papers, reproduce an example or help improve the project.</p>
+          <p>
+            Connect the code to the papers, reproduce an example or help improve the project.
+          </p>
         </div>
         <div>
           <div class="resources">
@@ -479,11 +386,11 @@ different = result.rules != result.forest
               >Research guide and applications</a
             ><a href="https://github.com/psykei/psyke-python/blob/master/docs/born-again.md"
               >Born Again Trees guide</a
-            ><a
-              href="https://github.com/psykei/psyke-python/blob/51ddecd16bad961ca307a6c01bc147c1bb02d4a4/examples/iris_rules.py"
-              >Runnable Iris example</a
-            ><a href="https://github.com/psykei/psyke-python/blob/master/CITATION.md">Cite PSyKE</a
-            ><a href="https://github.com/psykei/psyke-python/graphs/contributors">Contributors</a
+            ><a href="iris_rules.py" download>Download the Iris example</a
+            ><a href="https://github.com/psykei/psyke-python/blob/master/CITATION.md"
+              >Cite PSyKE</a
+            ><a href="https://github.com/psykei/psyke-python/graphs/contributors"
+              >Contributors</a
             ><a href="https://github.com/psykei/psyke-python/issues">Report an issue</a
             ><a href="https://apice.unibo.it/bin/view/Product/PSyKE"
               >University of Bologna project page</a
@@ -500,6 +407,9 @@ different = result.rules != result.forest
         ><a href="https://github.com/psykei/psyke-python/blob/master/LICENSE">Apache 2.0 ↗</a>
       </div>
       <a href="https://psykei.github.io/psyki-python/">Inject rules with PSyKI →</a>
+      <a href="https://github.com/psykei" title="PSyKEI on GitHub"
+        ><img src="psykei.svg" width="82" height="33" alt="PSyKEI on GitHub"
+      /></a>
     </footer>
   </body>
 </html>
