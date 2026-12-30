@@ -25,7 +25,7 @@ jobs:
           path: site
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.12'
+          python-version: '3.15'
       - run: python crawler/tools/publications.py psyke site/publications.json
       - name: Propose additions to the saved index
         working-directory: site
