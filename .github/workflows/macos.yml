@@ -1,0 +1,19 @@
+name: macOS compatibility
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Keep only the newest automatic run per branch. Manual checks are independent.
+concurrency:
+  group: macos-${{ github.event_name == 'push' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
+jobs:
+  compatibility:
+    uses: ./.github/workflows/check.yml
+    with:
+      macos_only: true
